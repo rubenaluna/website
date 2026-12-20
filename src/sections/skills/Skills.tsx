@@ -5,8 +5,10 @@ import { Skill } from "@/components/ui/Skill";
 import { FaJava, FaMicrosoft } from "react-icons/fa";
 import {
   SiAmazonwebservices,
+  SiAngular,
   SiCss3,
   SiDocker,
+  SiExpress,
   SiGit,
   SiGithub,
   SiGraphql,
@@ -14,6 +16,7 @@ import {
   SiJavascript,
   SiJira,
   SiKubernetes,
+  SiLangchain,
   SiNodedotjs,
   SiPostgresql,
   SiPython,
@@ -82,6 +85,11 @@ export const Skills = () => {
                       icon={<SiNodedotjs className="text-2xl text-white/50" />}
                       name="Node.js"
                     />
+                    <div className="text-gray-500 self-center">•</div>
+                    <Skill
+                      icon={<SiExpress className="text-2xl text-white/50" />}
+                      name="Express"
+                    />
                   </div>
                   <div className="flex w-full justify-center items-center space-x-4 border-b border-gray-400/30 lg:py-4 py-2">
                     <Skill
@@ -109,6 +117,11 @@ export const Skills = () => {
                     <Skill
                       icon={<SiPostgresql className="text-2xl text-white/50" />}
                       name="PostgreSQL"
+                    />
+                    <div className="text-gray-500 self-center">•</div>
+                    <Skill
+                      icon={<SiLangchain className="text-2xl text-white/50" />}
+                      name="LangChain"
                     />
                   </div>
                 </div>
@@ -147,6 +160,11 @@ export const Skills = () => {
                         <SiReact className="text-2xl text-white/50      " />
                       }
                       name="React"
+                    />
+                    <div className="text-gray-500 self-center">•</div>
+                    <Skill
+                      icon={<SiAngular className="text-2xl text-white/50" />}
+                      name="Angular"
                     />
                     <div className="text-gray-500 self-center">•</div>
                     <Skill

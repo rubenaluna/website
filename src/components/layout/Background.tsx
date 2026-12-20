@@ -1,7 +1,6 @@
 "use client";
 
 import React, { forwardRef, useEffect, useRef } from "react";
-// @ts-ignore
 import { cn } from "@/lib/utils";
 import { Mesh, Program, Renderer, Triangle, Vec2 } from "ogl";
 
