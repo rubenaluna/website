@@ -28,14 +28,11 @@ export const Experience: FC = () => {
                   alt="Worlds"
                   className="company-logo-worlds col-start-1 row-start-1 w-full"
                 />
-                {/* TODO: replace this text wordmark with the Pienso logo image,
-                    e.g. <img src="/pienso-logo.png" alt="Pienso" className="w-full" /> */}
-                <span
-                  aria-label="Pienso"
-                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 mono text-3xl sm:text-4xl font-medium tracking-tight text-white"
-                >
-                  pienso
-                </span>
+                <img
+                  src="/pienso-logo.svg"
+                  alt="Pienso"
+                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full"
+                />
               </div>
 
               <Pill>2019 — Present</Pill>
