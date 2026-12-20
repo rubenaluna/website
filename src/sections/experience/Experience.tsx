@@ -21,6 +21,23 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col items-center justify-between gap-4">
               <SectionHeader text="Experience" className="mb-0" />
 
+              {/* Company logos: stacked in one grid cell and crossfaded on scroll */}
+              <div className="grid place-items-center w-32 sm:w-48">
+                <img
+                  src="/worlds-logo.png"
+                  alt="Worlds"
+                  className="company-logo-worlds col-start-1 row-start-1 w-full"
+                />
+                {/* TODO: replace this text wordmark with the Pienso logo image,
+                    e.g. <img src="/pienso-logo.png" alt="Pienso" className="w-full" /> */}
+                <span
+                  aria-label="Pienso"
+                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 mono text-3xl sm:text-4xl font-medium tracking-tight text-white"
+                >
+                  pienso
+                </span>
+              </div>
+
               <Pill>2019 — Present</Pill>
             </div>
           </GlassCard>
@@ -239,7 +256,7 @@ export const Experience: FC = () => {
             </div>
 
             {/* Pienso Position */}
-            <div className="flex lg:flex-row flex-col gap-6 w-full">
+            <div className="experience-pienso flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
                 <Sparkles className="w-8 h-8 text-white/50 z-10" />
