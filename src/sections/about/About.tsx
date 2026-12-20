@@ -32,7 +32,7 @@ export const About: FC = () => {
                       I'm a software developer based out of the Dallas-Fort
                       Worth area of Texas. I've specialized in building
                       frictionless and intricate web applications in the
-                      artificial intelligence space for over six years.
+                      artificial intelligence space for over seven years.
                     </p>
                   </div>
                 </div>

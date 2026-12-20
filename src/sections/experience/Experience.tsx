@@ -1,7 +1,7 @@
 import { SectionHeader } from "@/components/ui";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Pill } from "@/components/ui/Pill";
-import { Code, GraduationCap, Rocket, Users } from "lucide-react";
+import { Code, GraduationCap, Rocket, Sparkles, Users } from "lucide-react";
 import { type FC } from "react";
 import { useExperienceTimeline } from "./use-experience-timeline";
 
@@ -21,13 +21,21 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col items-center justify-between gap-4">
               <SectionHeader text="Experience" className="mb-0" />
 
-              <img
-                src="/worlds-logo.png"
-                alt="Worlds"
-                className="w-32 sm:w-48"
-              />
+              {/* Company logos: stacked in one grid cell and crossfaded on scroll */}
+              <div className="grid place-items-center w-32 sm:w-48">
+                <img
+                  src="/worlds-logo.png"
+                  alt="Worlds"
+                  className="company-logo-worlds col-start-1 row-start-1 w-full"
+                />
+                <img
+                  src="/pienso-logo.svg"
+                  alt="Pienso"
+                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full"
+                />
+              </div>
 
-              <Pill>Feb. 2019 — Present</Pill>
+              <Pill>2019 — Present</Pill>
             </div>
           </GlassCard>
         </div>
@@ -46,13 +54,14 @@ export const Experience: FC = () => {
                   <h4 className="text-2xl font-semibold text-white">Intern</h4>
                   <Pill>Feb. 2019 — May. 2019</Pill>
                 </div>
+                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
-                  {/* Key Responsibilites */}
+                  {/* Key Responsibilities */}
                   <div>
                     <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
                       <Rocket className="w-4 h-4 text-white/50" />
-                      Key Responsibilites
+                      Key Responsibilities
                     </h5>
                     <div className="space-y-3">
                       <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -96,13 +105,14 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>May. 2019 — Apr. 2025</Pill>
                 </div>
+                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
-                  {/* Key Responsibilites */}
+                  {/* Key Responsibilities */}
                   <div>
                     <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
                       <Rocket className="w-4 h-4 text-white/50" />
-                      Key Responsibilites
+                      Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -178,15 +188,16 @@ export const Experience: FC = () => {
                   <h4 className="text-2xl font-semibold text-white">
                     UI Team Lead
                   </h4>
-                  <Pill>Apr. 2025 — Present</Pill>
+                  <Pill>Apr. 2025 — Dec. 2025</Pill>
                 </div>
+                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
-                  {/* Key Responsibilites */}
+                  {/* Key Responsibilities */}
                   <div>
                     <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
                       <Rocket className="w-4 h-4 text-white/50" />
-                      Key Responsibilites
+                      Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -194,8 +205,8 @@ export const Experience: FC = () => {
                           AI Chat Interface
                         </h6>
                         <p className="text-sm text-gray-300">
-                          Integrated LLM capabilities for object detection and
-                          description from computer vision models.
+                          Chat interface integrated with an LLM (Gemma) to identify
+                          and describe objects detected by computer vision models.
                         </p>
                       </div>
                       <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -235,6 +246,84 @@ export const Experience: FC = () => {
                     <div className="flex flex-wrap gap-2">
                       <Pill>TypeScript</Pill>
                       <Pill>React</Pill>
+                    </div>
+                  </div>
+                </div>
+              </GlassCard>
+            </div>
+
+            {/* Pienso Position */}
+            <div className="experience-pienso flex lg:flex-row flex-col gap-6 w-full">
+              {/* Timeline Dot */}
+              <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
+                <Sparkles className="w-8 h-8 text-white/50 z-10" />
+              </div>
+
+              {/* Content Card */}
+              <GlassCard className="flex-1 w-full">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-0 mb-4">
+                  <h4 className="text-2xl font-semibold text-white">
+                    Senior Full-Stack Engineer (LLM)
+                  </h4>
+                  <Pill>Jan. 2026 — Present</Pill>
+                </div>
+                <p className="text-sm text-gray-400 mono -mt-2 mb-4">
+                  Pienso · Arlington, VA
+                </p>
+
+                <div className="space-y-4">
+                  {/* Key Responsibilities */}
+                  <div>
+                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-white/50" />
+                      Key Responsibilities
+                    </h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <h6 className="font-medium text-white mb-1">
+                          Agentic Product Features
+                        </h6>
+                        <p className="text-sm text-gray-300">
+                          Designed and shipped LLM-powered features that find
+                          patterns in customer datasets and let users ask
+                          questions about their data.
+                        </p>
+                      </div>
+                      <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <h6 className="font-medium text-white mb-1">
+                          Web App Reskin
+                        </h6>
+                        <p className="text-sm text-gray-300">
+                          Led a full reskin of the Angular app, migrating six
+                          user-facing products to the in-house UI component
+                          library and contributing to the library itself.
+                        </p>
+                      </div>
+                      <div className="bg-white/5 rounded-xl p-4 border border-white/10 sm:col-span-2">
+                        <h6 className="font-medium text-white mb-1">
+                          Product Scoping
+                        </h6>
+                        <p className="text-sm text-gray-300">
+                          Broke ideas and feature requests into requirements and
+                          implementation plans, and wrote product requirement
+                          documents.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Technologies */}
+                  <div className="pt-2">
+                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                      Technologies
+                    </h5>
+                    <div className="flex flex-wrap gap-2">
+                      <Pill>TypeScript</Pill>
+                      <Pill>Angular</Pill>
+                      <Pill>Node.js</Pill>
+                      <Pill>Python</Pill>
+                      <Pill>LangChain</Pill>
+                      <Pill>LanceDB</Pill>
                     </div>
                   </div>
                 </div>
