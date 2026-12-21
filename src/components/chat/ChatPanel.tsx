@@ -76,22 +76,27 @@ export const ChatPanel: FC = () => {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open chat: ask me anything"
-        aria-expanded={open}
-        aria-controls="chat-panel"
-        className={cn(
-          "fixed bottom-6 right-6 z-99 flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-5 py-3 backdrop-blur-md shadow-lg hover:bg-white/10 transition-all duration-300",
-          open && "pointer-events-none opacity-0 translate-y-2",
-        )}
-      >
-        <MessageCircle className="w-5 h-5" />
-        <span className="mono text-xs uppercase tracking-widest">
-          Ask me anything
-        </span>
-      </button>
+      {/* `final` is faded in by the hero intro timeline, alongside the last hero
+          elements. It lives on a wrapper because GSAP sets inline opacity, which
+          would override the button's own hide-while-open styling. */}
+      <div className="final fixed bottom-6 right-6 z-99">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open chat: ask me anything"
+          aria-expanded={open}
+          aria-controls="chat-panel"
+          className={cn(
+            "flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-5 py-3 backdrop-blur-md shadow-lg hover:bg-white/10 transition-all duration-300",
+            open && "pointer-events-none opacity-0 translate-y-2",
+          )}
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="mono text-xs uppercase tracking-widest">
+            Ask me anything
+          </span>
+        </button>
+      </div>
 
       <div
         id="chat-panel"
