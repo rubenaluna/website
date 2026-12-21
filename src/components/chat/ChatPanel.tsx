@@ -2,6 +2,7 @@ import { ask, MAX_QUESTION_CHARS } from "@/lib/ama";
 import { cn } from "@/lib/utils";
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 import { type FC, type FormEvent, useEffect, useRef, useState } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
 
 interface Message {
   id: number;
@@ -9,6 +10,36 @@ interface Message {
   text: string;
   error?: boolean;
 }
+
+// Claude answers in markdown. react-markdown does not render raw HTML, so this
+// is safe for model output; links open in a new tab.
+const markdownComponents: Components = {
+  p: ({ children }) => <p className="mb-3 last:mb-0">{children}</p>,
+  ul: ({ children }) => (
+    <ul className="mb-3 last:mb-0 list-disc pl-5 space-y-1.5">{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="mb-3 last:mb-0 list-decimal pl-5 space-y-1.5">{children}</ol>
+  ),
+  strong: ({ children }) => (
+    <strong className="font-semibold text-white">{children}</strong>
+  ),
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-2 hover:text-white"
+    >
+      {children}
+    </a>
+  ),
+  code: ({ children }) => (
+    <code className="mono rounded bg-white/10 px-1 py-0.5 text-[0.85em]">
+      {children}
+    </code>
+  ),
+};
 
 const SUGGESTIONS = [
   "What do you do at Pienso?",
@@ -156,17 +187,23 @@ export const ChatPanel: FC = () => {
               <div
                 key={m.id}
                 className={cn(
-                  "text-sm leading-relaxed whitespace-pre-wrap",
+                  "text-sm leading-relaxed",
                   m.role === "user"
-                    ? "ml-8 rounded-xl rounded-br-sm bg-white/10 px-3 py-2 text-gray-100"
+                    ? "ml-8 rounded-xl rounded-br-sm bg-white/10 px-3 py-2 text-gray-100 whitespace-pre-wrap"
                     : "mr-4",
                   m.role === "assistant" &&
                     (m.error ? "text-red-300" : "text-gray-200"),
                 )}
               >
-                {m.text}
+                {m.role === "assistant" && !m.error ? (
+                  <ReactMarkdown components={markdownComponents}>
+                    {m.text}
+                  </ReactMarkdown>
+                ) : (
+                  m.text
+                )}
                 {loading && i === messages.length - 1 && !m.error && (
-                  <span className="inline-block w-2 h-4 ml-1 align-middle bg-white/70 animate-pulse" />
+                  <span className="inline-block w-2 h-4 align-middle bg-white/70 animate-pulse" />
                 )}
               </div>
             ))
