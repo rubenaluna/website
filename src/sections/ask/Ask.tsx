@@ -59,11 +59,11 @@ export const Ask: FC = () => {
   return (
     <section
       id="ask"
-      className="ask w-screen h-screen pt-24"
+      className="ask w-screen h-screen pt-[calc(25vh+4rem)]"
       aria-label="Ask me anything section"
     >
       <div className="ask-body max-w-7xl h-full mx-auto flex flex-col justify-center px-6">
-        <div className="ask-content h-full flex flex-col justify-center">
+        <div className="ask-content h-full flex flex-col justify-start">
           <div className="max-w-3xl mx-auto w-full">
             <GlassCard className="p-6 lg:p-10">
               <SectionHeader text="Ask Me Anything" />
