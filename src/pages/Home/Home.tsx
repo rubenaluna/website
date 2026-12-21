@@ -1,3 +1,4 @@
+import { ChatPanel } from "@/components/chat/ChatPanel";
 import { Background, Logo, Navigation } from "@/components/layout";
 import { About, Contact, Experience, Hero, Skills } from "@/sections";
 import { type FC } from "react";
@@ -17,6 +18,7 @@ export const Home: FC = () => {
 
       <Logo />
       <Navigation />
+      <ChatPanel />
 
       <div className="w-full">
         <Hero />
