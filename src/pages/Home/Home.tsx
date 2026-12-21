@@ -1,5 +1,5 @@
 import { Background, Logo, Navigation } from "@/components/layout";
-import { About, Contact, Experience, Hero, Skills } from "@/sections";
+import { About, Ask, Contact, Experience, Hero, Skills } from "@/sections";
 import { type FC } from "react";
 
 export const Home: FC = () => {
@@ -23,6 +23,7 @@ export const Home: FC = () => {
         <About />
         <Skills />
         <Experience />
+        <Ask />
         <Contact />
       </div>
     </div>

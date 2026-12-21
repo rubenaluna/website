@@ -69,6 +69,13 @@ export const Navigation: FC = () => {
               Experience
             </a>
             <a
+              href="#ask"
+              onClick={handleScrollToSection}
+              className="hover:text-gray-300 transition-colors"
+            >
+              Ask
+            </a>
+            <a
               href="#contact"
               onClick={handleScrollToSection}
               className="hover:text-gray-300 transition-colors"
@@ -130,6 +137,13 @@ export const Navigation: FC = () => {
             className="hover:text-gray-300 transition-colors py-2"
           >
             Experience
+          </a>
+          <a
+            href="#ask"
+            onClick={handleScrollToSection}
+            className="hover:text-gray-300 transition-colors py-2"
+          >
+            Ask
           </a>
           <a
             href="#contact"
