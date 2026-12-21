@@ -2,6 +2,6 @@
 User-agent: *
 Allow: /
 
-# Sitemap location (update with your actual domain)
+# Sitemap location
 Sitemap: https://rubenluna.com/sitemap.xml
 
