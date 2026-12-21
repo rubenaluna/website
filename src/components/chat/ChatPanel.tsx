@@ -87,14 +87,11 @@ export const ChatPanel: FC = () => {
           aria-expanded={open}
           aria-controls="chat-panel"
           className={cn(
-            "flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-5 py-3 backdrop-blur-md shadow-lg hover:bg-white/10 transition-all duration-300",
+            "flex items-center justify-center rounded-full border border-white/15 bg-black/60 p-4 backdrop-blur-md shadow-lg hover:bg-white/10 transition-all duration-300",
             open && "pointer-events-none opacity-0 translate-y-2",
           )}
         >
-          <MessageCircle className="w-5 h-5" />
-          <span className="mono text-xs uppercase tracking-widest">
-            Ask me anything
-          </span>
+          <MessageCircle className="w-6 h-6" />
         </button>
       </div>
 
