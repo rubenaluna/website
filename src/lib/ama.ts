@@ -15,9 +15,16 @@ const WS_URL = HTTP_URL.replace(/^http/, "ws");
 
 export const MAX_QUESTION_CHARS = 500;
 
-const SUBSCRIPTION =
-  "subscription Ask($question: String!) { ask(question: $question) }";
-const QUERY = "query Ask($question: String!) { ask(question: $question) }";
+// `history` is only declared when there is some, so the first question of a chat
+// is identical to what a service without multi-turn support understands.
+const SUBSCRIPTION = (withHistory: boolean) =>
+  withHistory
+    ? "subscription Ask($question: String!, $history: [Turn!]) { ask(question: $question, history: $history) }"
+    : "subscription Ask($question: String!) { ask(question: $question) }";
+const QUERY = (withHistory: boolean) =>
+  withHistory
+    ? "query Ask($question: String!, $history: [Turn!]) { ask(question: $question, history: $history) }"
+    : "query Ask($question: String!) { ask(question: $question) }";
 const FALLBACK_ERROR = "Something went wrong. Please try again.";
 
 interface GraphQLErrorLike {
@@ -29,6 +36,15 @@ const messageFrom = (errors: unknown): string => {
   return first?.message || FALLBACK_ERROR;
 };
 
+/** An earlier message in the chat, sent so follow-up questions make sense. */
+export interface Turn {
+  role: "USER" | "ASSISTANT";
+  text: string;
+}
+
+/** The service keeps only the most recent turns; don't send more than it uses. */
+export const MAX_HISTORY_TURNS = 6;
+
 export interface AskHandlers {
   onToken: (text: string) => void;
   onDone: () => void;
@@ -36,7 +52,15 @@ export interface AskHandlers {
 }
 
 /** Ask a question and stream the answer. Returns a function that cancels it. */
-export const ask = (question: string, handlers: AskHandlers): (() => void) => {
+export const ask = (
+  question: string,
+  handlers: AskHandlers,
+  history: Turn[] = [],
+): (() => void) => {
+  const recent = history.slice(-MAX_HISTORY_TURNS);
+  const withHistory = recent.length > 0;
+  const variables = withHistory ? { question, history: recent } : { question };
+
   let finished = false;
   let received = false;
   let cancelled = false;
@@ -56,7 +80,7 @@ export const ask = (question: string, handlers: AskHandlers): (() => void) => {
       const res = await fetch(HTTP_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: QUERY, variables: { question } }),
+        body: JSON.stringify({ query: QUERY(withHistory), variables }),
         signal: controller.signal,
       });
       const body = await res.json();
@@ -90,7 +114,7 @@ export const ask = (question: string, handlers: AskHandlers): (() => void) => {
           JSON.stringify({
             id,
             type: "subscribe",
-            payload: { query: SUBSCRIPTION, variables: { question } },
+            payload: { query: SUBSCRIPTION(withHistory), variables },
           }),
         );
         break;

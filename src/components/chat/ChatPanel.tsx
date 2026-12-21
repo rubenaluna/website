@@ -1,6 +1,6 @@
-import { ask, MAX_QUESTION_CHARS } from "@/lib/ama";
+import { ask, MAX_QUESTION_CHARS, type Turn } from "@/lib/ama";
 import { cn } from "@/lib/utils";
-import { MessageCircle, SendHorizontal, X } from "lucide-react";
+import { MessageCircle, RotateCcw, SendHorizontal, X } from "lucide-react";
 import { type FC, type FormEvent, useEffect, useRef, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 
@@ -78,9 +78,28 @@ export const ChatPanel: FC = () => {
   const patchLast = (patch: (m: Message) => Message) =>
     setMessages((prev) => [...prev.slice(0, -1), patch(prev[prev.length - 1])]);
 
+  // Completed earlier messages, so follow-ups like "tell me more" make sense.
+  // Failed and still-streaming replies are left out.
+  const historyFor = (previous: Message[]): Turn[] =>
+    previous
+      .filter((m) => m.text && !m.error)
+      .map((m) => ({
+        role: m.role === "user" ? "USER" : "ASSISTANT",
+        text: m.text,
+      }));
+
+  const newChat = () => {
+    cancel.current?.();
+    setMessages([]);
+    setLoading(false);
+    setInput("");
+    inputRef.current?.focus();
+  };
+
   const submit = (text: string) => {
     const q = text.trim();
     if (!q || loading) return;
+    const history = historyFor(messages);
 
     setInput("");
     setLoading(true);
@@ -90,14 +109,18 @@ export const ChatPanel: FC = () => {
       { id: nextId.current++, role: "assistant", text: "" },
     ]);
 
-    cancel.current = ask(q, {
-      onToken: (t) => patchLast((m) => ({ ...m, text: m.text + t })),
-      onDone: () => setLoading(false),
-      onError: (message) => {
-        patchLast((m) => ({ ...m, text: message, error: true }));
-        setLoading(false);
+    cancel.current = ask(
+      q,
+      {
+        onToken: (t) => patchLast((m) => ({ ...m, text: m.text + t })),
+        onDone: () => setLoading(false),
+        onError: (message) => {
+          patchLast((m) => ({ ...m, text: message, error: true }));
+          setLoading(false);
+        },
       },
-    });
+      history,
+    );
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -147,14 +170,27 @@ export const ChatPanel: FC = () => {
               Ask me anything
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Collapse chat"
-            className="p-2 -mr-2 rounded hover:bg-white/10 transition-colors"
-          >
-            <X className="w-5 h-5 md:w-4 md:h-4" />
-          </button>
+          <div className="flex items-center gap-1">
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={newChat}
+                aria-label="Start a new chat"
+                title="New chat"
+                className="p-2 rounded hover:bg-white/10 transition-colors"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Collapse chat"
+              className="p-2 -mr-2 rounded hover:bg-white/10 transition-colors"
+            >
+              <X className="w-5 h-5 md:w-4 md:h-4" />
+            </button>
+          </div>
         </div>
 
         <div
