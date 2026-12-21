@@ -161,4 +161,4 @@ Built with ❤️ using React, TypeScript, and Tailwind CSS
 
 ## 💬 Ask Me Anything
 
-The "Ask" section talks to the [ama-service](https://github.com/rubenaluna/ama-service) GraphQL API (`https://ama.rubenluna.com`), streaming answers over a websocket subscription and falling back to a plain HTTP query. The client lives in `src/lib/ama.ts`. To point it at another instance (for example a local one), set `VITE_AMA_URL`; the service only accepts the origins in its `ALLOWED_ORIGINS`, so add `http://localhost:5173` there when developing locally.
+The floating, collapsible chat panel (`src/components/chat/ChatPanel.tsx`) talks to the [ama-service](https://github.com/rubenaluna/ama-service) GraphQL API (`https://ama.rubenluna.com`), streaming answers over a websocket subscription and falling back to a plain HTTP query. The client lives in `src/lib/ama.ts`. To point it at another instance (for example a local one), set `VITE_AMA_URL`; the service only accepts the origins in its `ALLOWED_ORIGINS`, so add `http://localhost:5173` there when developing locally.
