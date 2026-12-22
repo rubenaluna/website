@@ -1,8 +1,15 @@
 import { cn } from "@/lib/utils";
 import { type FC, useEffect, useState } from "react";
-import { ACCENTS, STYLES, TONES, type StyleId, type ToneId } from "./options";
+import {
+  LIGHT_ACCENTS,
+  STYLES,
+  TONES,
+  type StyleId,
+  type ToneId,
+} from "./options";
 
 interface BackgroundPickerProps {
+  light: boolean;
   style: StyleId;
   tone: ToneId;
   onStyle: (id: StyleId) => void;
@@ -11,10 +18,10 @@ interface BackgroundPickerProps {
 
 const storedAccent = () => {
   try {
-    const value = localStorage.getItem("accent");
-    return ACCENTS.find((a) => a.id === value)?.id ?? ACCENTS[0].id;
+    const value = localStorage.getItem("light-accent");
+    return LIGHT_ACCENTS.find((a) => a.id === value)?.id ?? LIGHT_ACCENTS[0].id;
   } catch {
-    return ACCENTS[0].id;
+    return LIGHT_ACCENTS[0].id;
   }
 };
 
@@ -27,6 +34,7 @@ const button = (active: boolean) =>
   );
 
 export const BackgroundPicker: FC<BackgroundPickerProps> = ({
+  light,
   style,
   tone,
   onStyle,
@@ -38,7 +46,7 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
     try {
-      localStorage.setItem("accent", accent);
+      localStorage.setItem("light-accent", accent);
     } catch {
       // Not remembered for the next visit.
     }
@@ -101,33 +109,35 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
               ))}
             </div>
           )}
-          {/* Color theme for text and components */}
-          <div
-            className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-2"
-            role="group"
-            aria-label="Color theme"
-          >
-            <span className="mono text-[10px] uppercase text-gray-400">
-              Theme
-            </span>
-            {ACCENTS.map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                aria-pressed={a.id === accent}
-                onClick={() => setAccent(a.id)}
-                className={button(a.id === accent)}
-              >
-                <span
-                  className="inline-block w-3 h-2 mr-1.5"
-                  style={{
-                    background: `linear-gradient(90deg, ${a.swatch[0]} 50%, ${a.swatch[1]} 50%)`,
-                  }}
-                />
-                {a.label}
-              </button>
-            ))}
-          </div>
+          {/* Color theme for text and components; dark mode is settled */}
+          {light && (
+            <div
+              className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-2"
+              role="group"
+              aria-label="Light mode color theme"
+            >
+              <span className="mono text-[10px] uppercase text-gray-400">
+                Theme
+              </span>
+              {LIGHT_ACCENTS.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  aria-pressed={a.id === accent}
+                  onClick={() => setAccent(a.id)}
+                  className={button(a.id === accent)}
+                >
+                  <span
+                    className="inline-block w-3 h-2 mr-1.5"
+                    style={{
+                      background: `linear-gradient(90deg, ${a.swatch[0]} 50%, ${a.swatch[1]} 50%)`,
+                    }}
+                  />
+                  {a.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

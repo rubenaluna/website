@@ -43,13 +43,14 @@ export const TONES = [
   },
 ] as const;
 
-// Accent themes for text and components; the colors are in index.css
-export const ACCENTS = [
-  { id: "ocean", label: "Ocean", swatch: ["#5ba7f7", "#4fc3b0"] },
-  { id: "sage", label: "Sage", swatch: ["#5fb38d", "#d0a85c"] },
-  { id: "amber", label: "Amber", swatch: ["#d99a3d", "#6f97d0"] },
-  { id: "iris", label: "Iris", swatch: ["#8582ee", "#e07c9d"] },
-  { id: "mono", label: "None", swatch: ["#9ca3af", "#9ca3af"] },
+// Accent themes for light mode; the colors are in index.css
+export const LIGHT_ACCENTS = [
+  { id: "ocean", label: "Ocean", swatch: ["#1c5d99", "#0f6b62"] },
+  { id: "cobalt", label: "Cobalt", swatch: ["#1d4ed8", "#0f766e"] },
+  { id: "navy", label: "Navy", swatch: ["#1e3a5f", "#a4511f"] },
+  { id: "teal", label: "Teal", swatch: ["#0f6b6b", "#b0432f"] },
+  { id: "forest", label: "Forest", swatch: ["#2c5e41", "#875610"] },
+  { id: "plum", label: "Plum", swatch: ["#4a3f9f", "#96306a"] },
 ] as const;
 
 export type StyleId = (typeof STYLES)[number]["id"];

@@ -158,6 +158,7 @@ export const BackgroundStage: FC = () => {
 
       {PICKER && (
         <BackgroundPicker
+          light={light}
           style={style}
           tone={shownTone}
           onStyle={(id) => {
