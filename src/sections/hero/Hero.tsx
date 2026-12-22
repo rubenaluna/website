@@ -4,6 +4,15 @@ import { FileText } from "lucide-react";
 import { type FC } from "react";
 import { useHeroTimeline } from "./use-hero-timeline";
 
+// The letters after each initial. The intro starts them at zero width, leaving
+// "RL", then opens them up. clip-path hides the overflow without moving the
+// text baseline, which overflow-hidden would do.
+const NameTail: FC<{ children: string }> = ({ children }) => (
+  <span className="name-tail inline-block whitespace-pre">
+    <span className="inline-block">{children}</span>
+  </span>
+);
+
 export const Hero: FC = () => {
   useHeroTimeline();
   return (
@@ -15,12 +24,18 @@ export const Hero: FC = () => {
       <div className="final text-gray-400 text-sm font-normal uppercase mono">
         Software Engineer
       </div>
-      <h1 className="name text-center text-6xl lg:text-8xl font-medium">
-        <span>
-          RUBEN
-          <span className="hidden lg:inline"> </span>
-          <br className="lg:hidden" />
-          LUNA
+      <h1
+        className="name text-center text-6xl lg:text-8xl font-medium"
+        aria-label="Ruben Luna"
+      >
+        <span aria-hidden="true">
+          R
+          <NameTail>UBEN</NameTail>
+          <span className="hidden lg:inline">
+            <NameTail> </NameTail>
+          </span>
+          <br className="lg:hidden" />L
+          <NameTail>UNA</NameTail>
         </span>
       </h1>
       <Divider width="md" className="final mt-6" />

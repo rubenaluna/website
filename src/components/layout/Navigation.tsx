@@ -1,5 +1,6 @@
 import { type FC, useState } from "react";
 import { Clock } from "./Clock";
+import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const Navigation: FC = () => {
@@ -43,6 +44,9 @@ export const Navigation: FC = () => {
         <div className="flex items-center final">
           <Clock />
         </div>
+
+        {/* Center - Back to top */}
+        <Logo />
 
         {/* Right - Navigation */}
         <div className="flex items-center gap-4 md:gap-8 final">

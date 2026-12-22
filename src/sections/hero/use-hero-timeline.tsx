@@ -5,19 +5,20 @@ export const useHeroTimeline = () => {
   useGSAP(() => {
     const timeline = gsap.timeline({ paused: false });
 
-    // Initially hide all elements except logo
+    // Initially show nothing; the name starts as "RL" in the middle of the screen
     timeline
-      .set(".logo", {
-        position: "fixed",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        opacity: 0,
-        filter: "blur(10px)",
-      })
       .set(".name", {
         opacity: 0,
         filter: "blur(10px)",
+        y: (_, name: HTMLElement) => {
+          const hero = name.parentElement!.getBoundingClientRect();
+          const { top, height } = name.getBoundingClientRect();
+          return hero.top + hero.height / 2 - (top + height / 2);
+        },
+      })
+      .set(".name-tail", {
+        width: 0,
+        clipPath: "inset(-20% 0 -20% 0)",
       })
       .set(".final", {
         opacity: 0,
@@ -29,47 +30,40 @@ export const useHeroTimeline = () => {
         opacity: 0,
       });
 
-    // Logo fades in first
-    timeline.to(".logo", {
+    // "RL" fades in first
+    timeline.to(".name", {
       opacity: 1,
       duration: 1,
       filter: "blur(0px)",
       ease: Expo.easeOut,
     });
 
-    // Logo fades out in place as the background fades in
+    // The initials part as the rest of the name opens up, the name moves into
+    // place and the background fades in
     timeline
       .to(
-        ".logo",
+        ".name-tail",
         {
-          autoAlpha: 0,
-          duration: 1,
-          filter: "blur(10px)",
-          ease: Power1.easeOut,
+          // Measured when the tween starts, after the web font has loaded
+          width: (_, tail: HTMLElement) =>
+            (tail.firstElementChild as HTMLElement).offsetWidth,
+          duration: 1.4,
+          ease: "power3.inOut",
         },
-        "background"
+        "expand"
       )
+      .to(".name", { y: 0, duration: 1.4, ease: "power3.inOut" }, "expand")
       .to(
         ".background",
         {
           opacity: 1,
-          duration: 3,
+          duration: 2,
           ease: Power1.easeInOut,
         },
-        "background"
-      );
-
-    // Once the background is in, fade in name first
-    timeline.to(
-      ".name",
-      {
-        opacity: 1,
-        duration: 1,
-        ease: Expo.easeOut,
-        filter: "blur(0px)",
-      },
-      "name"
-    );
+        "expand"
+      )
+      // Back to natural sizing, so the name still reflows on resize
+      .set(".name-tail", { clearProps: "width,clipPath" });
 
     // Then fade in everything else including navbar
     timeline
