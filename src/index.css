@@ -119,9 +119,9 @@ html {
   white-space: pre-wrap;
 }
 
-/* While typing the last word nothing follows the cursor, so it takes no width
-   there and the name does not shift when it goes away */
-.name .name-word:last-child .Typewriter__cursor {
+/* The cursor takes no width, so it adds no gap and the name does not shift
+   when it goes away. It overlaps the letter that follows it. */
+.name .Typewriter__cursor {
   display: inline-block;
   width: 0;
 }

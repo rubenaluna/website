@@ -30,8 +30,6 @@ const typeName = (onDone: () => void) => {
     writers.push(writer);
 
     writer
-      // Give "RL" a moment on its own before the first letter
-      .pauseFor(index === 0 ? 1200 : 0)
       .typeString(rest.textContent!)
       .pauseFor(isLast ? 700 : 150)
       .callFunction(() => {
@@ -50,12 +48,16 @@ const typeName = (onDone: () => void) => {
   words.forEach((word) => parts(word).rest.classList.add("hidden"));
   gsap.from(".name", { opacity: 0, duration: 1 });
   // Wait for the web font, so the letters do not change shape mid-word
+  // The first writer, and so the cursor, is only created after "RL" has faded
+  // in and had a moment on its own.
+  let start: gsap.core.Tween | undefined;
   document.fonts.ready.then(() => {
-    if (!cancelled) typeWord(0);
+    if (!cancelled) start = gsap.delayedCall(2.2, typeWord, [0]);
   });
 
   return () => {
     cancelled = true;
+    start?.kill();
     clear();
   };
 };
