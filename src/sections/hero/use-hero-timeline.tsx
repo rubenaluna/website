@@ -2,35 +2,37 @@ import { useGSAP } from "@gsap/react";
 import gsap, { Power1 } from "gsap";
 import Typewriter from "typewriter-effect/dist/core";
 
-// Types each word of the name in turn, then swaps in the plain text and calls
-// onDone. Returns a function that cancels the typing.
+// Shows "RL", types the rest of each word after its initial, then swaps in the
+// plain text and calls onDone. Returns a function that cancels the typing.
 const typeName = (onDone: () => void) => {
   const words = gsap.utils.toArray<HTMLElement>(".name-word");
   const writers: Typewriter[] = [];
   let cancelled = false;
 
   const parts = (word: HTMLElement) => ({
-    text: word.querySelector<HTMLElement>(".name-text")!,
     typed: word.querySelector<HTMLElement>(".name-typed")!,
+    rest: word.querySelector<HTMLElement>(".name-rest")!,
   });
 
   const clear = () => {
     writers.forEach((writer) => writer.stop());
     words.forEach((word) => {
-      const { text, typed } = parts(word);
+      const { typed, rest } = parts(word);
       typed.replaceChildren();
-      text.classList.remove("invisible");
+      rest.classList.remove("hidden");
     });
   };
 
   const typeWord = (index: number) => {
-    const { typed } = parts(words[index]);
-    const writer = new Typewriter(typed, { delay: 130 });
+    const { typed, rest } = parts(words[index]);
+    const writer = new Typewriter(typed, { delay: 130, mergeTextNodes: true });
     const isLast = index === words.length - 1;
     writers.push(writer);
 
     writer
-      .typeString(parts(words[index]).text.textContent!)
+      // Give "RL" a moment on its own before the first letter
+      .pauseFor(index === 0 ? 1200 : 0)
+      .typeString(rest.textContent!)
       .pauseFor(isLast ? 700 : 150)
       .callFunction(() => {
         if (isLast) {
@@ -45,8 +47,9 @@ const typeName = (onDone: () => void) => {
       .start();
   };
 
-  words.forEach((word) => parts(word).text.classList.add("invisible"));
-  // Wait for the web font so the typed letters match the reserved space
+  words.forEach((word) => parts(word).rest.classList.add("hidden"));
+  gsap.from(".name", { opacity: 0, duration: 1 });
+  // Wait for the web font, so the letters do not change shape mid-word
   document.fonts.ready.then(() => {
     if (!cancelled) typeWord(0);
   });
@@ -59,30 +62,16 @@ const typeName = (onDone: () => void) => {
 
 export const useHeroTimeline = () => {
   useGSAP(() => {
-    // Initially show only the name, in the middle of the screen
+    // Initially show only the name
     gsap.set([".final", ".navbar", ".background"], { opacity: 0 });
-    gsap.set(".name", {
-      y: (_, name: HTMLElement) => {
-        const hero = name.parentElement!.getBoundingClientRect();
-        const { top, height } = name.getBoundingClientRect();
-        return hero.top + hero.height / 2 - (top + height / 2);
-      },
-    });
 
-    // Held until the name has been typed. Then the name moves into place as
-    // the background fades in.
+    // Held until the name has been typed. Then the background fades in.
     const timeline = gsap.timeline({ paused: true });
-    timeline
-      .to(".name", { y: 0, duration: 1.2, ease: "power3.inOut" }, "settle")
-      .to(
-        ".background",
-        {
-          opacity: 1,
-          duration: 2,
-          ease: Power1.easeInOut,
-        },
-        "settle"
-      );
+    timeline.to(".background", {
+      opacity: 1,
+      duration: 2,
+      ease: Power1.easeInOut,
+    });
     const cancelTyping = typeName(() => timeline.play());
 
     // Then fade in everything else including navbar
@@ -94,7 +83,7 @@ export const useHeroTimeline = () => {
           duration: 0.8,
           ease: Power1.easeOut,
         },
-        "final"
+        "final",
       )
       .to(
         ".navbar",
@@ -103,7 +92,7 @@ export const useHeroTimeline = () => {
           duration: 0.8,
           ease: Power1.easeOut,
         },
-        "final"
+        "final",
       );
 
     // Hero content fade out animation while pinned
