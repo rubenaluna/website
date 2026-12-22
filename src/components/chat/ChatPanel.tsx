@@ -1,4 +1,5 @@
 import { ask, MAX_QUESTION_CHARS, type Turn } from "@/lib/ama";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { MessageCircle, RotateCcw, SendHorizontal, X } from "lucide-react";
 import { type FC, type FormEvent, useEffect, useRef, useState } from "react";
@@ -109,12 +110,22 @@ export const ChatPanel: FC = () => {
       { id: nextId.current++, role: "assistant", text: "" },
     ]);
 
+    track("chat_question_asked", { question: q });
+    let answer = "";
+
     cancel.current = ask(
       q,
       {
-        onToken: (t) => patchLast((m) => ({ ...m, text: m.text + t })),
-        onDone: () => setLoading(false),
+        onToken: (t) => {
+          answer += t;
+          patchLast((m) => ({ ...m, text: m.text + t }));
+        },
+        onDone: () => {
+          track("chat_answered", { question: q, answer });
+          setLoading(false);
+        },
         onError: (message) => {
+          track("chat_failed", { question: q, error: message });
           patchLast((m) => ({ ...m, text: message, error: true }));
           setLoading(false);
         },
@@ -136,7 +147,10 @@ export const ChatPanel: FC = () => {
       <div className="final fixed bottom-6 right-6 z-99">
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            track("chat_opened");
+            setOpen(true);
+          }}
           aria-label="Open chat: ask me anything"
           aria-expanded={open}
           aria-controls="chat-panel"
@@ -203,7 +217,7 @@ export const ChatPanel: FC = () => {
               <p className="text-sm text-gray-400">
                 Ask my AI about my work. Answers come from my résumé and notes,
                 in my own voice. It can be wrong, so double-check anything
-                important.
+                important. Questions and answers are logged.
               </p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (

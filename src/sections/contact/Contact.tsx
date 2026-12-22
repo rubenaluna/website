@@ -41,6 +41,9 @@ export const Contact: FC = () => {
 
             <div className="text-center py-8">
               <p className="text-sm text-gray-500 mono">© 2026 Ruben Luna</p>
+              <p className="mt-2 text-xs text-gray-600 mono">
+                This site records anonymous usage analytics and session replays.
+              </p>
             </div>
           </div>
         </div>
