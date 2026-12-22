@@ -2,9 +2,14 @@ import { useGSAP } from "@gsap/react";
 import gsap, { Power1 } from "gsap";
 import Typewriter from "typewriter-effect/dist/core";
 
-// Shows "RL", types the rest of each word after its initial, then swaps in the
-// plain text and calls onDone. Returns a function that cancels the typing.
-const typeName = (onDone: () => void) => {
+// From the cursor appearing to the last letter. The background fades in over the
+// same time, so change this if the typing speed or the name changes.
+const TYPING_SECONDS = 1.9;
+
+// Shows "RL", calls onStart as the cursor appears, types the rest of each word
+// after its initial, then swaps in the plain text and calls onDone. Returns a
+// function that cancels the typing.
+const typeName = (onStart: () => void, onDone: () => void) => {
   const words = gsap.utils.toArray<HTMLElement>(".name-word");
   const writers: Typewriter[] = [];
   let cancelled = false;
@@ -53,12 +58,16 @@ const typeName = (onDone: () => void) => {
   words.forEach((word) => parts(word).rest.classList.add("hidden"));
   gsap.set(".name-words", { columnGap: 0 });
   gsap.from(".name", { opacity: 0, duration: 0.5 });
-  // Wait for the web font, so the letters do not change shape mid-word
+  // Wait for the web font, so the letters do not change shape mid-word.
   // The first writer, and so the cursor, is only created after "RL" has faded
   // in and had a moment on its own.
   let start: gsap.core.Tween | undefined;
   document.fonts.ready.then(() => {
-    if (!cancelled) start = gsap.delayedCall(1.5, typeWord, [0]);
+    if (cancelled) return;
+    start = gsap.delayedCall(1.5, () => {
+      onStart();
+      typeWord(0);
+    });
   });
 
   return () => {
@@ -73,16 +82,22 @@ export const useHeroTimeline = () => {
     // Initially show only the name
     gsap.set([".final", ".navbar", ".background"], { opacity: 0 });
 
-    // Held until the name has been typed. Then the background fades in.
-    const timeline = gsap.timeline({ paused: true });
-    timeline.to(".background", {
+    // The background fades in while the name is typed
+    const background = gsap.to(".background", {
       opacity: 1,
-      duration: 2,
+      duration: TYPING_SECONDS,
       ease: Power1.easeInOut,
+      paused: true,
     });
-    const cancelTyping = typeName(() => timeline.play());
 
-    // Then fade in everything else including navbar
+    // Held until the name has been typed
+    const timeline = gsap.timeline({ paused: true });
+    const cancelTyping = typeName(
+      () => background.play(),
+      () => timeline.play(),
+    );
+
+    // Then everything else fades in, including the navbar
     timeline
       .to(
         ".final",
