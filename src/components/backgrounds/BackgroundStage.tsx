@@ -85,14 +85,19 @@ export const BackgroundStage: FC = () => {
             invert={light}
           />
         )}
-        {/* "Original" is the component's own defaults, untouched */}
+        {/* "Original" keeps the component's own colors and speed */}
         {style === "prism" && tone === "spectrum" && (
-          <Prism lightMode={light} style={{ opacity: 0.6 - 0.4 * prismFade }} />
+          <Prism
+            animationType="3drotate"
+            lightMode={light}
+            style={{ opacity: 0.6 - 0.4 * prismFade }}
+          />
         )}
         {style === "prism" && tone !== "spectrum" && (
           <Prism
             colors={[colors.accent, colors.silk]}
             lightMode={light}
+            animationType="3drotate"
             timeScale={0.2}
             glow={0.8}
             noise={0.04}
