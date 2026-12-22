@@ -119,8 +119,10 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
                 className={button(a.id === accent)}
               >
                 <span
-                  className="inline-block w-2 h-2 mr-1.5"
-                  style={{ background: a.swatch }}
+                  className="inline-block w-3 h-2 mr-1.5"
+                  style={{
+                    background: `linear-gradient(90deg, ${a.swatch[0]} 50%, ${a.swatch[1]} 50%)`,
+                  }}
                 />
                 {a.label}
               </button>

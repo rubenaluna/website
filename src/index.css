@@ -3,38 +3,49 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* The accent color for labels, markers, icons and controls. `text-brand`,
-   `bg-brand/10` and so on follow whichever theme is set on <html>. */
+/* The theme's two accent colors. `brand` is for labels, markers and controls,
+   `brand-2` for tags and decoration. `text-brand`, `bg-brand-2/10` and so on
+   follow whichever theme is set on <html>. */
 @theme inline {
   --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
 }
 
 :root {
   --brand: #8ec5ff; /* ocean */
+  --brand-2: #7fd8ca;
 }
 :root[data-theme="light"] {
   --brand: #1c5d99;
+  --brand-2: #0f6b62;
 }
 :root[data-accent="sage"] {
   --brand: #94d1b3;
+  --brand-2: #e2c796;
 }
 :root[data-theme="light"][data-accent="sage"] {
   --brand: #2c6a50;
+  --brand-2: #7d5a17;
 }
 :root[data-accent="amber"] {
   --brand: #ecbf7a;
+  --brand-2: #a3bfe6;
 }
 :root[data-theme="light"][data-accent="amber"] {
   --brand: #875610;
+  --brand-2: #35598a;
 }
 :root[data-accent="iris"] {
   --brand: #b4b2fa;
+  --brand-2: #efb3c6;
 }
 :root[data-theme="light"][data-accent="iris"] {
   --brand: #4a47ad;
+  --brand-2: #9b3a5f;
 }
 :root[data-accent="mono"] {
   --brand: var(--color-white);
+  --brand-2: var(--color-white);
 }
 
 @custom-variant light (&:where([data-theme="light"] *));

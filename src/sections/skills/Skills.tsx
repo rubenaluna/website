@@ -61,12 +61,12 @@ export const Skills = () => {
                 <div className="flex flex-col h-full w-full justify-center items-center text-minimal-light overflow-hidden">
                   <div className="flex w-full justify-center items-center space-x-4 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill icon={<FaJava className="text-2xl" />} name="Java" />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiPython className="text-2xl text-brand" />}
                       name="Python"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={
                         <TbBrandCSharp className="text-2xl text-brand" />
@@ -79,12 +79,12 @@ export const Skills = () => {
                       icon={<SiSpring className="text-2xl text-brand" />}
                       name="Spring Boot"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiNodedotjs className="text-2xl text-brand" />}
                       name="Node.js"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiExpress className="text-2xl text-brand" />}
                       name="Express"
@@ -95,7 +95,7 @@ export const Skills = () => {
                       icon={<TbApi className="text-2xl text-brand" />}
                       name="REST"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={
                         <img
@@ -106,7 +106,7 @@ export const Skills = () => {
                       }
                       name="gRPC"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiGraphql className="text-2xl text-brand" />}
                       name="GraphQL"
@@ -117,7 +117,7 @@ export const Skills = () => {
                       icon={<SiPostgresql className="text-2xl text-brand" />}
                       name="PostgreSQL"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiLangchain className="text-2xl text-brand" />}
                       name="LangChain"
@@ -137,12 +137,12 @@ export const Skills = () => {
                       icon={<SiJavascript className="text-2xl text-brand" />}
                       name="JavaScript"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiTypescript className="text-2xl text-brand" />}
                       name="TypeScript"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={
                         <div className="flex gap-0.5">
@@ -160,19 +160,19 @@ export const Skills = () => {
                       }
                       name="React"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiAngular className="text-2xl text-brand" />}
                       name="Angular"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={
                         <SiTailwindcss className="text-2xl text-brand" />
                       }
                       name="Tailwind CSS"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={
                         <img
@@ -198,12 +198,12 @@ export const Skills = () => {
                       icon={<SiKubernetes className="text-2xl text-brand" />}
                       name="Kubernetes"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiDocker className="text-2xl text-brand" />}
                       name="Docker"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiGit className="text-2xl text-brand" />}
                       name="Git"
@@ -214,7 +214,7 @@ export const Skills = () => {
                       icon={<SiRedis className="text-2xl text-brand" />}
                       name="Redis"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiRabbitmq className="text-2xl text-brand" />}
                       name="RabbitMQ"
@@ -227,7 +227,7 @@ export const Skills = () => {
                       }
                       name="AWS"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<FaMicrosoft className="text-2xl text-brand" />}
                       name="Azure"
@@ -240,7 +240,7 @@ export const Skills = () => {
                       }
                       name="GitHub Copilot"
                     />
-                    <div className="text-brand/60 self-center">•</div>
+                    <div className="text-brand-2 self-center">•</div>
                     <Skill
                       icon={<SiClaude className="text-2xl text-brand" />}
                       name="Claude Code"

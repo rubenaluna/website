@@ -45,7 +45,7 @@ export const Experience: FC = () => {
           <div className="flex flex-col items-start gap-8">
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <GraduationCap className="w-8 h-8 text-brand z-10" />
+                <GraduationCap className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -54,7 +54,7 @@ export const Experience: FC = () => {
                   <h4 className="text-2xl font-semibold text-white">Intern</h4>
                   <Pill>Feb. 2019 — May. 2019</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
@@ -94,7 +94,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Code className="w-8 h-8 text-brand z-10" />
+                <Code className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -105,7 +105,7 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>May. 2019 — Apr. 2025</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
@@ -179,7 +179,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Users className="w-8 h-8 text-brand z-10" />
+                <Users className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -190,7 +190,7 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>Apr. 2025 — Dec. 2025</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
@@ -256,7 +256,7 @@ export const Experience: FC = () => {
             <div className="experience-pienso flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Sparkles className="w-8 h-8 text-brand z-10" />
+                <Sparkles className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -267,7 +267,7 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>Jan. 2026 — Present</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">
                   Pienso · Arlington, VA
                 </p>
 
