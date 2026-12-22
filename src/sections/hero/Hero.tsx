@@ -47,7 +47,7 @@ export const Hero: FC = () => {
               href="https://github.com/rubenaluna"
               target="_blank"
               rel="noopener noreferrer"
-              className="final text-gray-400 hover:text-brand transition-colors duration-300"
+              className="final text-brand hover:text-brand-2 transition-colors duration-300"
               aria-label="GitHub Profile"
             >
               <svg
@@ -63,7 +63,7 @@ export const Hero: FC = () => {
               href="https://linkedin.com/in/rubenaluna"
               target="_blank"
               rel="noopener noreferrer"
-              className="final text-gray-400 hover:text-brand transition-colors duration-300"
+              className="final text-brand-2 hover:text-brand transition-colors duration-300"
               aria-label="LinkedIn Profile"
             >
               <svg
