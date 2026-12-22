@@ -1,86 +1,103 @@
 import { useGSAP } from "@gsap/react";
-import gsap, { Expo, Power1 } from "gsap";
+import gsap, { Power1 } from "gsap";
+import Typewriter from "typewriter-effect/dist/core";
+
+// From the cursor appearing to the last letter. The background fades in over the
+// same time, so change this if the typing speed or the name changes.
+const TYPING_SECONDS = 1.9;
+
+// Shows "RL", calls onStart as the cursor appears, types the rest of each word
+// after its initial, then swaps in the plain text and calls onDone. Returns a
+// function that cancels the typing.
+const typeName = (onStart: () => void, onDone: () => void) => {
+  const words = gsap.utils.toArray<HTMLElement>(".name-word");
+  const writers: Typewriter[] = [];
+  let cancelled = false;
+
+  const parts = (word: HTMLElement) => ({
+    typed: word.querySelector<HTMLElement>(".name-typed")!,
+    rest: word.querySelector<HTMLElement>(".name-rest")!,
+  });
+
+  // The words touch at first, so the initials read as "RL"
+  const openGap = () => gsap.set(".name-words", { clearProps: "columnGap" });
+
+  const clear = () => {
+    openGap();
+    writers.forEach((writer) => writer.stop());
+    words.forEach((word) => {
+      const { typed, rest } = parts(word);
+      typed.replaceChildren();
+      rest.classList.remove("hidden");
+    });
+  };
+
+  const typeWord = (index: number) => {
+    const { typed, rest } = parts(words[index]);
+    const writer = new Typewriter(typed, { delay: 130, mergeTextNodes: true });
+    const isLast = index === words.length - 1;
+    writers.push(writer);
+
+    writer
+      .typeString(rest.textContent!)
+      .pauseFor(isLast ? 700 : 150)
+      .callFunction(() => {
+        if (isLast) {
+          clear();
+          onDone();
+        } else {
+          writer.stop();
+          typed.querySelector(".Typewriter__cursor")?.remove();
+          openGap();
+          typeWord(index + 1);
+        }
+      })
+      .start();
+  };
+
+  words.forEach((word) => parts(word).rest.classList.add("hidden"));
+  gsap.set(".name-words", { columnGap: 0 });
+  gsap.from(".name", { opacity: 0, duration: 0.5 });
+  // Wait for the web font, so the letters do not change shape mid-word.
+  // The first writer, and so the cursor, is only created after "RL" has faded
+  // in and had a moment on its own.
+  let start: gsap.core.Tween | undefined;
+  document.fonts.ready.then(() => {
+    if (cancelled) return;
+    start = gsap.delayedCall(1.5, () => {
+      onStart();
+      typeWord(0);
+    });
+  });
+
+  return () => {
+    cancelled = true;
+    start?.kill();
+    clear();
+  };
+};
 
 export const useHeroTimeline = () => {
   useGSAP(() => {
-    const timeline = gsap.timeline({ paused: false });
+    // Initially show only the name
+    gsap.set([".final", ".navbar", ".background"], { opacity: 0 });
 
-    // Initially hide all elements except logo
-    timeline
-      .set(".logo", {
-        position: "fixed",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        opacity: 0,
-        filter: "blur(10px)",
-      })
-      .set(".name", {
-        opacity: 0,
-        filter: "blur(10px)",
-      })
-      .set(".final", {
-        opacity: 0,
-      })
-      .set(".navbar", {
-        opacity: 0,
-      })
-      .set(".background", {
-        opacity: 0,
-      });
-
-    // Logo fades in first
-    timeline.to(".logo", {
+    // The background fades in while the name is typed
+    const background = gsap.to(".background", {
       opacity: 1,
-      duration: 1,
-      filter: "blur(0px)",
-      ease: Expo.easeOut,
+      duration: TYPING_SECONDS,
+      ease: Power1.easeInOut,
+      paused: true,
     });
 
-    // Logo transitions to center of navbar and DarkVeilBackground fades in
-    timeline
-      .to(
-        ".logo",
-        {
-          top: "1.5rem",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          duration: 3,
-          ease: Power1.easeOut,
-        },
-        "background"
-      )
-      .to(
-        ".background",
-        {
-          opacity: 1,
-          duration: 3,
-          ease: Power1.easeInOut,
-        },
-        "background"
-      );
-
-    // Fix logo position as soon as it reaches navbar center
-    timeline.set(".logo", {
-      position: "fixed",
-      top: "1.5rem",
-      left: "50%",
-      transform: "translate(-50%, -50%)",
-    });
-
-    // Once logo reaches navbar center, fade in name first
-    timeline.to(
-      ".name",
-      {
-        opacity: 1,
-        duration: 1,
-        ease: Expo.easeOut,
-        filter: "blur(0px)",
-      },
-      "name"
+    // Held until the name has been typed
+    const timeline = gsap.timeline({ paused: true });
+    const cancelTyping = typeName(
+      () => background.play(),
+      () => timeline.play(),
     );
 
-    // Then fade in everything else including navbar
+    // Then everything else fades in, including the navbar
     timeline
       .to(
         ".final",
@@ -89,7 +106,7 @@ export const useHeroTimeline = () => {
           duration: 0.8,
           ease: Power1.easeOut,
         },
-        "final"
+        "final",
       )
       .to(
         ".navbar",
@@ -98,11 +115,11 @@ export const useHeroTimeline = () => {
           duration: 0.8,
           ease: Power1.easeOut,
         },
-        "final"
+        "final",
       );
 
     // Hero content fade out animation while pinned
-    timeline.to(".hero", {
+    gsap.to(".hero", {
       opacity: 0,
       filter: "blur(10px)",
       scale: 0.9,
@@ -116,6 +133,8 @@ export const useHeroTimeline = () => {
         toggleActions: "play none none reverse",
       },
     });
+
+    return cancelTyping;
   });
 
   return null;

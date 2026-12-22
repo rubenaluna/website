@@ -1,5 +1,7 @@
 import { type FC, useState } from "react";
 import { Clock } from "./Clock";
+import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -43,39 +45,44 @@ export const Navigation: FC = () => {
           <Clock />
         </div>
 
+        {/* Center - Back to top */}
+        <Logo />
+
         {/* Right - Navigation */}
-        <div className="flex items-center final">
+        <div className="flex items-center gap-4 md:gap-8 final">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8 text-xs font-light tracking-widest uppercase mono">
             <a
               href="#about"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               About
             </a>
             <a
               href="#skills"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Skills
             </a>
             <a
               href="#experience"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Experience
             </a>
             <a
               href="#contact"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Contact
             </a>
           </div>
+
+          <ThemeToggle />
 
           {/* Mobile Hamburger Button */}
           <button
@@ -113,28 +120,28 @@ export const Navigation: FC = () => {
           <a
             href="#about"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             About
           </a>
           <a
             href="#skills"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Skills
           </a>
           <a
             href="#experience"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Experience
           </a>
           <a
             href="#contact"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Contact
           </a>

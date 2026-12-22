@@ -159,7 +159,7 @@ export const ChatPanel: FC = () => {
             open && "pointer-events-none opacity-0 translate-y-2",
           )}
         >
-          <MessageCircle className="w-6 h-6" />
+          <MessageCircle className="w-6 h-6 text-brand" />
         </button>
       </div>
 
@@ -179,7 +179,7 @@ export const ChatPanel: FC = () => {
       >
         <div className="flex items-center justify-between px-4 h-14 md:h-12 shrink-0 border-b border-white/10 pt-[env(safe-area-inset-top)] box-content">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-white" />
+            <div className="w-3 h-3 bg-brand" />
             <span className="mono text-xs font-light uppercase">
               Ask me anything
             </span>
@@ -225,7 +225,7 @@ export const ChatPanel: FC = () => {
                     key={s}
                     type="button"
                     onClick={() => submit(s)}
-                    className="mono text-xs rounded-full border border-white/10 px-3 py-1.5 text-gray-300 hover:bg-white/10 transition-colors text-left"
+                    className="mono text-xs rounded-full border border-brand/30 px-3 py-1.5 text-brand hover:bg-brand/10 transition-colors text-left"
                   >
                     {s}
                   </button>
@@ -239,7 +239,7 @@ export const ChatPanel: FC = () => {
                 className={cn(
                   "text-sm leading-relaxed",
                   m.role === "user"
-                    ? "ml-8 rounded-xl rounded-br-sm bg-white/10 px-3 py-2 text-gray-100 whitespace-pre-wrap"
+                    ? "ml-8 rounded-xl rounded-br-sm bg-brand/15 px-3 py-2 text-gray-100 whitespace-pre-wrap"
                     : "mr-4",
                   m.role === "assistant" &&
                     (m.error ? "text-red-300" : "text-gray-200"),
@@ -253,7 +253,7 @@ export const ChatPanel: FC = () => {
                   m.text
                 )}
                 {loading && i === messages.length - 1 && !m.error && (
-                  <span className="inline-block w-2 h-4 align-middle bg-white/70 animate-pulse" />
+                  <span className="inline-block w-2 h-4 align-middle bg-brand animate-pulse" />
                 )}
               </div>
             ))
@@ -271,13 +271,13 @@ export const ChatPanel: FC = () => {
             maxLength={MAX_QUESTION_CHARS}
             placeholder="Ask me anything…"
             aria-label="Your question"
-            className="flex-1 min-w-0 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-base md:text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-white/30"
+            className="flex-1 min-w-0 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-base md:text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-brand/60"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="Send question"
-            className="border border-white/10 rounded-lg px-3 hover:bg-white/10 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
+            className="border border-white/10 rounded-lg px-3 text-brand hover:bg-brand/10 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
           >
             <SendHorizontal className="w-4 h-4" />
           </button>

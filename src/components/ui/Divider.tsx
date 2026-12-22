@@ -15,7 +15,7 @@ export const Divider: FC<DividerProps> = ({ width = "md", className = "" }) => {
 
   return (
     <div
-      className={`h-1 bg-white/50 rounded-full ${widthClasses[width]} ${className}`}
+      className={`h-1 bg-linear-to-r from-brand to-brand-2 opacity-80 rounded-full ${widthClasses[width]} ${className}`}
     ></div>
   );
 };

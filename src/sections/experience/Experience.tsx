@@ -26,12 +26,12 @@ export const Experience: FC = () => {
                 <img
                   src="/worlds-logo.png"
                   alt="Worlds"
-                  className="company-logo-worlds col-start-1 row-start-1 w-full"
+                  className="company-logo-worlds col-start-1 row-start-1 w-full light:brightness-0"
                 />
                 <img
                   src="/pienso-logo.svg"
                   alt="Pienso"
-                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full"
+                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full light:brightness-0"
                 />
               </div>
 
@@ -45,7 +45,7 @@ export const Experience: FC = () => {
           <div className="flex flex-col items-start gap-8">
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <GraduationCap className="w-8 h-8 text-white/50 z-10" />
+                <GraduationCap className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -54,13 +54,13 @@ export const Experience: FC = () => {
                   <h4 className="text-2xl font-semibold text-white">Intern</h4>
                   <Pill>Feb. 2019 — May. 2019</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="space-y-3">
@@ -78,7 +78,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Code className="w-8 h-8 text-white/50 z-10" />
+                <Code className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -105,13 +105,13 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>May. 2019 — Apr. 2025</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -158,7 +158,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -179,7 +179,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Users className="w-8 h-8 text-white/50 z-10" />
+                <Users className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -190,13 +190,13 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>Apr. 2025 — Dec. 2025</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">Worlds Enterprises · Plano, TX</p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -240,7 +240,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -256,7 +256,7 @@ export const Experience: FC = () => {
             <div className="experience-pienso flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Sparkles className="w-8 h-8 text-white/50 z-10" />
+                <Sparkles className="w-8 h-8 text-brand-2 z-10" />
               </div>
 
               {/* Content Card */}
@@ -267,15 +267,15 @@ export const Experience: FC = () => {
                   </h4>
                   <Pill>Jan. 2026 — Present</Pill>
                 </div>
-                <p className="text-sm text-gray-400 mono -mt-2 mb-4">
+                <p className="text-sm text-brand-2 mono -mt-2 mb-4">
                   Pienso · Arlington, VA
                 </p>
 
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -314,7 +314,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">

@@ -6,6 +6,10 @@
         background-color: #000;
         color-scheme: dark;
       }
+      html[data-theme="light"] {
+        background-color: #fff;
+        color-scheme: light;
+      }
     </style>
 
     <meta charset="UTF-8" />
@@ -62,6 +66,27 @@
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#000000" />
+
+    <!-- Set the theme before first paint: saved choice, else system setting -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+        if (theme === "light") {
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#ffffff");
+        }
+      })();
+    </script>
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
