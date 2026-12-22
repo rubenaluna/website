@@ -55,28 +55,28 @@ export const Navigation: FC = () => {
             <a
               href="#about"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               About
             </a>
             <a
               href="#skills"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Skills
             </a>
             <a
               href="#experience"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Experience
             </a>
             <a
               href="#contact"
               onClick={handleScrollToSection}
-              className="hover:text-gray-300 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Contact
             </a>
@@ -120,28 +120,28 @@ export const Navigation: FC = () => {
           <a
             href="#about"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             About
           </a>
           <a
             href="#skills"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Skills
           </a>
           <a
             href="#experience"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Experience
           </a>
           <a
             href="#contact"
             onClick={handleScrollToSection}
-            className="hover:text-gray-300 transition-colors py-2"
+            className="hover:text-brand transition-colors py-2"
           >
             Contact
           </a>

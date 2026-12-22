@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { type FC, useState } from "react";
-import { STYLES, TONES, type StyleId, type ToneId } from "./options";
+import { type FC, useEffect, useState } from "react";
+import { ACCENTS, STYLES, TONES, type StyleId, type ToneId } from "./options";
 
 interface BackgroundPickerProps {
   style: StyleId;
@@ -8,6 +8,15 @@ interface BackgroundPickerProps {
   onStyle: (id: StyleId) => void;
   onTone: (id: ToneId) => void;
 }
+
+const storedAccent = () => {
+  try {
+    const value = localStorage.getItem("accent");
+    return ACCENTS.find((a) => a.id === value)?.id ?? ACCENTS[0].id;
+  } catch {
+    return ACCENTS[0].id;
+  }
+};
 
 const button = (active: boolean) =>
   cn(
@@ -24,6 +33,16 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
   onTone,
 }) => {
   const [open, setOpen] = useState(true);
+  const [accent, setAccent] = useState(storedAccent);
+
+  useEffect(() => {
+    document.documentElement.dataset.accent = accent;
+    try {
+      localStorage.setItem("accent", accent);
+    } catch {
+      // Not remembered for the next visit.
+    }
+  }, [accent]);
 
   return (
     // `final` fades it in with the rest of the page after the intro. It sits
@@ -35,7 +54,7 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
         onClick={() => setOpen(!open)}
         className={cn(button(false), "bg-black/70 backdrop-blur-md")}
       >
-        {open ? "Hide backgrounds" : "Backgrounds"}
+        {open ? "Hide appearance" : "Appearance"}
       </button>
       {open && (
         <div className="space-y-2 rounded-2xl border border-white/10 bg-black/70 p-3 backdrop-blur-md">
@@ -82,6 +101,31 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
               ))}
             </div>
           )}
+          {/* Color theme for text and components */}
+          <div
+            className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-2"
+            role="group"
+            aria-label="Color theme"
+          >
+            <span className="mono text-[10px] uppercase text-gray-400">
+              Theme
+            </span>
+            {ACCENTS.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={a.id === accent}
+                onClick={() => setAccent(a.id)}
+                className={button(a.id === accent)}
+              >
+                <span
+                  className="inline-block w-2 h-2 mr-1.5"
+                  style={{ background: a.swatch }}
+                />
+                {a.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -20,7 +20,7 @@ export const Contact: FC = () => {
             <GlassCard className="p-12">
               <div className="text-center space-y-8">
                 <div className="space-y-4">
-                  <h3 className="skills-title mono leading-tight uppercase font-light text-gray-200">
+                  <h3 className="skills-title mono leading-tight uppercase font-light text-brand">
                     Let's Connect
                   </h3>
                   <Divider width="sm" className="mx-auto" />

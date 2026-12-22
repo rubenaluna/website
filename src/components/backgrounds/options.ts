@@ -43,5 +43,14 @@ export const TONES = [
   },
 ] as const;
 
+// Accent themes for text and components; the colors are in index.css
+export const ACCENTS = [
+  { id: "ocean", label: "Ocean", swatch: "#5ba7f7" },
+  { id: "sage", label: "Sage", swatch: "#5fb38d" },
+  { id: "amber", label: "Amber", swatch: "#d99a3d" },
+  { id: "iris", label: "Iris", swatch: "#8582ee" },
+  { id: "mono", label: "None", swatch: "#9ca3af" },
+] as const;
+
 export type StyleId = (typeof STYLES)[number]["id"];
 export type ToneId = (typeof TONES)[number]["id"];

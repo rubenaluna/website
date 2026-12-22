@@ -55,47 +55,47 @@ export const Skills = () => {
             <div className="flex lg:flex-row flex-col w-full lg:gap-6 gap-2">
               {/* Back-End Development Card */}
               <div className="skills-be flex-1 flex flex-col bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 items-center justify-center lg:gap-4 gap-2">
-                <h3 className="mono uppercase lg:text-lg text-xs font-light">
+                <h3 className="mono uppercase text-brand lg:text-lg text-xs font-light">
                   Back-End Development
                 </h3>
                 <div className="flex flex-col h-full w-full justify-center items-center text-minimal-light overflow-hidden">
                   <div className="flex w-full justify-center items-center space-x-4 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill icon={<FaJava className="text-2xl" />} name="Java" />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiPython className="text-2xl text-white/50" />}
+                      icon={<SiPython className="text-2xl text-brand" />}
                       name="Python"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
                       icon={
-                        <TbBrandCSharp className="text-2xl text-white/50" />
+                        <TbBrandCSharp className="text-2xl text-brand" />
                       }
                       name="C#"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
-                      icon={<SiSpring className="text-2xl text-white/50" />}
+                      icon={<SiSpring className="text-2xl text-brand" />}
                       name="Spring Boot"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiNodedotjs className="text-2xl text-white/50" />}
+                      icon={<SiNodedotjs className="text-2xl text-brand" />}
                       name="Node.js"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiExpress className="text-2xl text-white/50" />}
+                      icon={<SiExpress className="text-2xl text-brand" />}
                       name="Express"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center space-x-4 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
-                      icon={<TbApi className="text-2xl text-white/50" />}
+                      icon={<TbApi className="text-2xl text-brand" />}
                       name="REST"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
                       icon={
                         <img
@@ -106,20 +106,20 @@ export const Skills = () => {
                       }
                       name="gRPC"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiGraphql className="text-2xl text-white/50" />}
+                      icon={<SiGraphql className="text-2xl text-brand" />}
                       name="GraphQL"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center space-x-4 lg:py-4 py-0.5">
                     <Skill
-                      icon={<SiPostgresql className="text-2xl text-white/50" />}
+                      icon={<SiPostgresql className="text-2xl text-brand" />}
                       name="PostgreSQL"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiLangchain className="text-2xl text-white/50" />}
+                      icon={<SiLangchain className="text-2xl text-brand" />}
                       name="LangChain"
                     />
                   </div>
@@ -128,26 +128,26 @@ export const Skills = () => {
 
               {/* Front-End Development Card */}
               <div className="skills-fe flex-1 flex flex-col bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 items-center justify-center lg:gap-4 gap-2">
-                <h3 className="mono uppercase lg:text-lg text-xs font-light">
+                <h3 className="mono uppercase text-brand lg:text-lg text-xs font-light">
                   Front-End Development
                 </h3>
                 <div className="flex flex-col h-full w-full justify-center items-center text-minimal-light overflow-hidden">
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
-                      icon={<SiJavascript className="text-2xl text-white/50" />}
+                      icon={<SiJavascript className="text-2xl text-brand" />}
                       name="JavaScript"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiTypescript className="text-2xl text-white/50" />}
+                      icon={<SiTypescript className="text-2xl text-brand" />}
                       name="TypeScript"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
                       icon={
                         <div className="flex gap-0.5">
-                          <SiHtml5 className="text-2xl text-white/50" />
-                          <SiCss3 className="text-2xl text-white/50" />
+                          <SiHtml5 className="text-2xl text-brand" />
+                          <SiCss3 className="text-2xl text-brand" />
                         </div>
                       }
                       name="HTML/CSS"
@@ -156,23 +156,23 @@ export const Skills = () => {
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 lg:py-4 py-0.5">
                     <Skill
                       icon={
-                        <SiReact className="text-2xl text-white/50      " />
+                        <SiReact className="text-2xl text-brand      " />
                       }
                       name="React"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiAngular className="text-2xl text-white/50" />}
+                      icon={<SiAngular className="text-2xl text-brand" />}
                       name="Angular"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
                       icon={
-                        <SiTailwindcss className="text-2xl text-white/50" />
+                        <SiTailwindcss className="text-2xl text-brand" />
                       }
                       name="Tailwind CSS"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
                       icon={
                         <img
@@ -189,60 +189,60 @@ export const Skills = () => {
 
               {/* Operations Card */}
               <div className="skills-ops flex-1 flex flex-col bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 items-center justify-center lg:gap-4 gap-2">
-                <h3 className="mono uppercase lg:text-lg text-xs font-light">
+                <h3 className="mono uppercase text-brand lg:text-lg text-xs font-light">
                   Operations
                 </h3>
                 <div className="flex flex-col h-full w-full justify-center items-center text-minimal-light overflow-hidden">
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
-                      icon={<SiKubernetes className="text-2xl text-white/50" />}
+                      icon={<SiKubernetes className="text-2xl text-brand" />}
                       name="Kubernetes"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiDocker className="text-2xl text-white/50" />}
+                      icon={<SiDocker className="text-2xl text-brand" />}
                       name="Docker"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiGit className="text-2xl text-white/50" />}
+                      icon={<SiGit className="text-2xl text-brand" />}
                       name="Git"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
-                      icon={<SiRedis className="text-2xl text-white/50" />}
+                      icon={<SiRedis className="text-2xl text-brand" />}
                       name="Redis"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiRabbitmq className="text-2xl text-white/50" />}
+                      icon={<SiRabbitmq className="text-2xl text-brand" />}
                       name="RabbitMQ"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 border-b border-gray-400/30 lg:py-4 py-0.5">
                     <Skill
                       icon={
-                        <SiAmazonwebservices className="text-2xl text-white/50" />
+                        <SiAmazonwebservices className="text-2xl text-brand" />
                       }
                       name="AWS"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<FaMicrosoft className="text-2xl text-white/50" />}
+                      icon={<FaMicrosoft className="text-2xl text-brand" />}
                       name="Azure"
                     />
                   </div>
                   <div className="flex w-full justify-center items-center lg:space-x-4 space-x-2 lg:py-4 py-0.5">
                     <Skill
                       icon={
-                        <SiGithubcopilot className="text-2xl text-white/50" />
+                        <SiGithubcopilot className="text-2xl text-brand" />
                       }
                       name="GitHub Copilot"
                     />
-                    <div className="text-gray-500 self-center">•</div>
+                    <div className="text-brand/60 self-center">•</div>
                     <Skill
-                      icon={<SiClaude className="text-2xl text-white/50" />}
+                      icon={<SiClaude className="text-2xl text-brand" />}
                       name="Claude Code"
                     />
                   </div>

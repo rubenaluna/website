@@ -3,6 +3,40 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* The accent color for labels, markers, icons and controls. `text-brand`,
+   `bg-brand/10` and so on follow whichever theme is set on <html>. */
+@theme inline {
+  --color-brand: var(--brand);
+}
+
+:root {
+  --brand: #8ec5ff; /* ocean */
+}
+:root[data-theme="light"] {
+  --brand: #1c5d99;
+}
+:root[data-accent="sage"] {
+  --brand: #94d1b3;
+}
+:root[data-theme="light"][data-accent="sage"] {
+  --brand: #2c6a50;
+}
+:root[data-accent="amber"] {
+  --brand: #ecbf7a;
+}
+:root[data-theme="light"][data-accent="amber"] {
+  --brand: #875610;
+}
+:root[data-accent="iris"] {
+  --brand: #b4b2fa;
+}
+:root[data-theme="light"][data-accent="iris"] {
+  --brand: #4a47ad;
+}
+:root[data-accent="mono"] {
+  --brand: var(--color-white);
+}
+
 @custom-variant light (&:where([data-theme="light"] *));
 
 /* Light mode inverts the palette, so "white" utilities mean the foreground
@@ -125,13 +159,13 @@ html {
 /* Focus styles */
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 /* Selection styles */
 ::selection {
-  background: color-mix(in srgb, var(--color-white) 20%, transparent);
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
   color: var(--color-white);
 }
 

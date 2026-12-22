@@ -25,7 +25,7 @@ export const Hero: FC = () => {
       {/* Only the name takes up space, so it sits in the exact center of the
           screen. The intro types it there, and it never has to move. */}
       <div className="relative">
-        <div className="final absolute bottom-full inset-x-0 text-center text-gray-400 text-sm font-normal uppercase mono">
+        <div className="final absolute bottom-full inset-x-0 text-center text-brand text-sm font-normal uppercase mono">
           Software Engineer
         </div>
         <h1
@@ -47,7 +47,7 @@ export const Hero: FC = () => {
               href="https://github.com/rubenaluna"
               target="_blank"
               rel="noopener noreferrer"
-              className="final text-gray-400 hover:text-emerald-300 transition-colors duration-300"
+              className="final text-gray-400 hover:text-brand transition-colors duration-300"
               aria-label="GitHub Profile"
             >
               <svg
@@ -63,7 +63,7 @@ export const Hero: FC = () => {
               href="https://linkedin.com/in/rubenaluna"
               target="_blank"
               rel="noopener noreferrer"
-              className="final text-gray-400 hover:text-cyan-300 transition-colors duration-300"
+              className="final text-gray-400 hover:text-brand transition-colors duration-300"
               aria-label="LinkedIn Profile"
             >
               <svg

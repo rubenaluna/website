@@ -73,7 +73,7 @@ export const About: FC = () => {
                 <SectionHeader text="Interests" />
                 <div className="grid lg:grid-cols-2 grid-cols-1 grid-rows-2 gap-4">
                   <div className="bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 flex items-center gap-4">
-                    <Globe className="w-8 h-8 text-white/50 flex-shrink-0" />
+                    <Globe className="w-8 h-8 text-brand flex-shrink-0" />
                     <div className="flex flex-col gap-1">
                       <h4 className="lg:text-lg text-sm font-medium text-white">
                         Web Development
@@ -84,7 +84,7 @@ export const About: FC = () => {
                     </div>
                   </div>
                   <div className="bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 flex items-center gap-4">
-                    <Layout className="w-8 h-8 text-white/50 flex-shrink-0" />
+                    <Layout className="w-8 h-8 text-brand flex-shrink-0" />
                     <div className="flex flex-col gap-1">
                       <h4 className="lg:text-lg text-sm font-medium text-white">
                         Front-End Development
@@ -95,7 +95,7 @@ export const About: FC = () => {
                     </div>
                   </div>
                   <div className="bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 flex items-center gap-4">
-                    <Server className="w-8 h-8 text-white/50 flex-shrink-0" />
+                    <Server className="w-8 h-8 text-brand flex-shrink-0" />
                     <div className="flex flex-col gap-1">
                       <h4 className="lg:text-lg text-sm font-medium text-white">
                         Back-End Development
@@ -106,7 +106,7 @@ export const About: FC = () => {
                     </div>
                   </div>
                   <div className="bg-white/5 rounded-xl lg:p-6 p-2 border border-white/10 flex items-center gap-4">
-                    <Brain className="w-8 h-8 text-white/50 flex-shrink-0" />
+                    <Brain className="w-8 h-8 text-brand flex-shrink-0" />
                     <div className="flex flex-col gap-1">
                       <h4 className="lg:text-lg text-sm font-medium text-white">
                         Artificial Intelligence

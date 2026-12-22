@@ -19,7 +19,7 @@ export const Logo: FC = () => {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       className={cn(
-        "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-2 text-xs font-normal tracking-widest mono cursor-pointer transition-all duration-300",
+        "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-2 text-xs font-normal tracking-widest mono text-brand cursor-pointer transition-all duration-300",
         !visible && "invisible opacity-0",
       )}
     >

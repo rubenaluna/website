@@ -45,7 +45,7 @@ export const Experience: FC = () => {
           <div className="flex flex-col items-start gap-8">
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <GraduationCap className="w-8 h-8 text-white/50 z-10" />
+                <GraduationCap className="w-8 h-8 text-brand z-10" />
               </div>
 
               {/* Content Card */}
@@ -59,8 +59,8 @@ export const Experience: FC = () => {
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="space-y-3">
@@ -78,7 +78,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Code className="w-8 h-8 text-white/50 z-10" />
+                <Code className="w-8 h-8 text-brand z-10" />
               </div>
 
               {/* Content Card */}
@@ -110,8 +110,8 @@ export const Experience: FC = () => {
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -158,7 +158,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -179,7 +179,7 @@ export const Experience: FC = () => {
             <div className="flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Users className="w-8 h-8 text-white/50 z-10" />
+                <Users className="w-8 h-8 text-brand z-10" />
               </div>
 
               {/* Content Card */}
@@ -195,8 +195,8 @@ export const Experience: FC = () => {
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -240,7 +240,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -256,7 +256,7 @@ export const Experience: FC = () => {
             <div className="experience-pienso flex lg:flex-row flex-col gap-6 w-full">
               {/* Timeline Dot */}
               <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                <Sparkles className="w-8 h-8 text-white/50 z-10" />
+                <Sparkles className="w-8 h-8 text-brand z-10" />
               </div>
 
               {/* Content Card */}
@@ -274,8 +274,8 @@ export const Experience: FC = () => {
                 <div className="space-y-4">
                   {/* Key Responsibilities */}
                   <div>
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-3 flex items-center gap-2">
-                      <Rocket className="w-4 h-4 text-white/50" />
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-3 flex items-center gap-2">
+                      <Rocket className="w-4 h-4 text-brand" />
                       Key Responsibilities
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -314,7 +314,7 @@ export const Experience: FC = () => {
 
                   {/* Technologies */}
                   <div className="pt-2">
-                    <h5 className="text-sm uppercase tracking-wider text-gray-400 mono mb-2">
+                    <h5 className="text-sm uppercase tracking-wider text-brand mono mb-2">
                       Technologies
                     </h5>
                     <div className="flex flex-wrap gap-2">

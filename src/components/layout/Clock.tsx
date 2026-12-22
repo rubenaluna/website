@@ -10,7 +10,7 @@ export const Clock = () => {
 
   return (
     <div className="flex items-center space-x-2">
-      <div className="w-3 h-3 bg-white"></div>
+      <div className="w-3 h-3 bg-brand"></div>
       <span className="mono font-light text-xs whitespace-nowrap">
         {formatInTimeZone(time, "America/Chicago", "hh:mm:ss aa zzz")}
       </span>

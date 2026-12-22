@@ -24,7 +24,7 @@ export const Button: FC<ButtonProps> = ({
   className = "",
 }) => {
   const baseClasses =
-    "border border-white/10 bg-white/5 inline-flex items-center gap-2 font-medium rounded-lg shadow-lg px-6 py-3 backdrop-blur-sm bg-white/0 hover:bg-white/10 transition-colors duration-300";
+    "border border-brand/40 bg-brand/10 text-brand inline-flex items-center gap-2 font-medium rounded-lg shadow-lg px-6 py-3 backdrop-blur-sm hover:bg-brand/20 transition-colors duration-300";
 
   const classes = `${baseClasses}  ${className}`;
 
