@@ -64,13 +64,14 @@ export const BackgroundStage: FC = () => {
             invert={light}
           />
         )}
-        {style === "prism" && (
+        {/* "Original" is the component's own defaults, untouched */}
+        {style === "prism" && tone === "spectrum" && (
+          <Prism lightMode={light} />
+        )}
+        {style === "prism" && tone !== "spectrum" && (
           <Prism
-            colors={
-              tone === "spectrum" ? undefined : [colors.accent, colors.silk]
-            }
+            colors={[colors.accent, colors.silk]}
             lightMode={light}
-            animationType="rotate"
             timeScale={0.2}
             glow={0.8}
             noise={0.04}
