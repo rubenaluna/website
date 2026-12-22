@@ -115,28 +115,15 @@ html {
   }
 }
 
-/* The typing cursor takes no width, so the name stays centered with or
-   without it */
 .name .Typewriter__wrapper {
   white-space: pre-wrap;
 }
 
-.name .Typewriter__cursor {
+/* While typing the last word nothing follows the cursor, so it takes no width
+   there and the name does not shift when it goes away */
+.name .name-word:last-child .Typewriter__cursor {
   display: inline-block;
-  position: relative;
   width: 0;
-  color: transparent;
-}
-
-/* A thin bar, so it does not cover the letter that follows */
-.name .Typewriter__cursor::after {
-  content: "";
-  position: absolute;
-  left: -0.02em;
-  bottom: 0;
-  width: 0.04em;
-  height: 0.74em;
-  background: var(--color-white);
 }
 
 /* Focus styles */
