@@ -167,8 +167,4 @@ The floating, collapsible chat panel (`src/components/chat/ChatPanel.tsx`) talks
 
 `src/lib/analytics.ts` sends anonymous usage data to [PostHog](https://posthog.com): page views and time on site, clicks, time per section (`section_viewed`), chat questions and answers (`chat_question_asked`, `chat_answered`, `chat_failed`), browser errors and session replays. No cookies or local storage are used, so returning visitors are not recognized.
 
-It is off unless the build has `VITE_POSTHOG_KEY`. To turn it on:
-
-1. Create a PostHog project and copy its project API key (starts with `phc_`).
-2. In the project settings, enable session replay and, if you don't want IP addresses kept, discard client IP data.
-3. In this GitHub repository, add the Actions variable `POSTHOG_KEY` (and `POSTHOG_HOST=https://eu.i.posthog.com` for an EU project), then redeploy.
+It is off unless the build has `VITE_POSTHOG_KEY`, so local development sends nothing. The deploy workflow sets the key for this site's US project. To use a different project, add the GitHub Actions variables `POSTHOG_KEY` (and `POSTHOG_HOST=https://eu.i.posthog.com` for an EU project). Session replay and discarding client IP data are set in the PostHog project settings.
