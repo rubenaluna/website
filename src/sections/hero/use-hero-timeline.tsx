@@ -37,15 +37,14 @@ export const useHeroTimeline = () => {
       ease: Expo.easeOut,
     });
 
-    // Logo transitions to center of navbar and DarkVeilBackground fades in
+    // Logo fades out in place as the background fades in
     timeline
       .to(
         ".logo",
         {
-          top: "1.5rem",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          duration: 3,
+          autoAlpha: 0,
+          duration: 1,
+          filter: "blur(10px)",
           ease: Power1.easeOut,
         },
         "background"
@@ -60,15 +59,7 @@ export const useHeroTimeline = () => {
         "background"
       );
 
-    // Fix logo position as soon as it reaches navbar center
-    timeline.set(".logo", {
-      position: "fixed",
-      top: "1.5rem",
-      left: "50%",
-      transform: "translate(-50%, -50%)",
-    });
-
-    // Once logo reaches navbar center, fade in name first
+    // Once the background is in, fade in name first
     timeline.to(
       ".name",
       {
