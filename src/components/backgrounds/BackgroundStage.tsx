@@ -54,9 +54,10 @@ export const BackgroundStage: FC = () => {
   const theme = useTheme();
   const light = theme === "light";
   const scrolled = useHeroScroll();
-  // Prism's bright band washes out a dark page, so it fades down as the hero
-  // scrolls away
-  const prismDim = light ? 1 : 1 - 0.8 * scrolled;
+  // Prism's bright band competes with the hero buttons, and washes out a dark
+  // page behind content. So it is softened on the hero and, in dark mode, fades
+  // much further as the hero scrolls away.
+  const prismFade = light ? 0 : scrolled;
   const [style, setStyle] = useState<StyleId>(() =>
     saved("background-style", STYLES),
   );
@@ -86,7 +87,7 @@ export const BackgroundStage: FC = () => {
         )}
         {/* "Original" is the component's own defaults, untouched */}
         {style === "prism" && tone === "spectrum" && (
-          <Prism lightMode={light} style={{ opacity: prismDim }} />
+          <Prism lightMode={light} style={{ opacity: 0.6 - 0.4 * prismFade }} />
         )}
         {style === "prism" && tone !== "spectrum" && (
           <Prism
@@ -96,7 +97,7 @@ export const BackgroundStage: FC = () => {
             glow={0.8}
             noise={0.04}
             intro={false}
-            style={{ opacity: 0.6 * prismDim }}
+            style={{ opacity: 0.45 - 0.33 * prismFade }}
           />
         )}
         {style === "silk" && (
