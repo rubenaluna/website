@@ -1,6 +1,7 @@
 import { Background } from "@/components/layout";
 import { useTheme } from "@/lib/theme";
-import { type FC, useState } from "react";
+import { cn } from "@/lib/utils";
+import { type FC, useEffect, useState } from "react";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { FlickeringGrid } from "./FlickeringGrid";
 import Prism from "./Prism";
@@ -35,9 +36,24 @@ const save = (key: string, value: string) => {
   }
 };
 
+// True once the hero is mostly scrolled away and content covers the background
+const usePastHero = () => {
+  const [past, setPast] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > window.innerHeight / 2);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return past;
+};
+
 export const BackgroundStage: FC = () => {
   const theme = useTheme();
   const light = theme === "light";
+  const pastHero = usePastHero();
   const [style, setStyle] = useState<StyleId>(() =>
     saved("background-style", STYLES),
   );
@@ -66,7 +82,14 @@ export const BackgroundStage: FC = () => {
         )}
         {/* "Original" is the component's own defaults, untouched */}
         {style === "prism" && tone === "spectrum" && (
-          <Prism lightMode={light} />
+          // Its white band washes out a dark page behind content, so dim it
+          <Prism
+            lightMode={light}
+            className={cn(
+              "transition-opacity duration-700",
+              !light && pastHero && "opacity-20",
+            )}
+          />
         )}
         {style === "prism" && tone !== "spectrum" && (
           <Prism
