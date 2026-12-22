@@ -26,12 +26,12 @@ export const Experience: FC = () => {
                 <img
                   src="/worlds-logo.png"
                   alt="Worlds"
-                  className="company-logo-worlds col-start-1 row-start-1 w-full"
+                  className="company-logo-worlds col-start-1 row-start-1 w-full light:brightness-0"
                 />
                 <img
                   src="/pienso-logo.svg"
                   alt="Pienso"
-                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full"
+                  className="company-logo-pienso col-start-1 row-start-1 opacity-0 w-full light:brightness-0"
                 />
               </div>
 

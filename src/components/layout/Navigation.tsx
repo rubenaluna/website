@@ -1,5 +1,6 @@
 import { type FC, useState } from "react";
 import { Clock } from "./Clock";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -44,7 +45,7 @@ export const Navigation: FC = () => {
         </div>
 
         {/* Right - Navigation */}
-        <div className="flex items-center final">
+        <div className="flex items-center gap-4 md:gap-8 final">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8 text-xs font-light tracking-widest uppercase mono">
             <a
@@ -76,6 +77,8 @@ export const Navigation: FC = () => {
               Contact
             </a>
           </div>
+
+          <ThemeToggle />
 
           {/* Mobile Hamburger Button */}
           <button

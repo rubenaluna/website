@@ -23,6 +23,7 @@ uniform float uWarp;
 uniform float uScrollOffset;
 uniform vec2 uMouse;
 uniform float uMouseIntensity;
+uniform float uInvert;
 #define iTime uTime
 #define iResolution uResolution
 
@@ -144,7 +145,8 @@ void main(){
     float scanline_val=sin(gl_FragCoord.y*uScanFreq)*0.05+0.5;
     col.rgb*=1.-(scanline_val*scanline_val)*uScan;
     col.rgb+=(rand(gl_FragCoord.xy+uTime)-0.5)*uNoise;
-    gl_FragColor=vec4(clamp(col.rgb,0.0,1.0),1.0);
+    col.rgb=clamp(col.rgb,0.0,1.0);
+    gl_FragColor=vec4(mix(col.rgb,1.0-col.rgb,uInvert),1.0);
 }
 `;
 
@@ -160,6 +162,7 @@ export interface Background extends React.HTMLAttributes<HTMLDivElement> {
   scrollIntensity?: number;
   mouseEffect?: boolean;
   mouseIntensity?: number;
+  invert?: boolean;
 }
 
 export const Background = forwardRef<HTMLDivElement, Background>(
@@ -177,6 +180,7 @@ export const Background = forwardRef<HTMLDivElement, Background>(
       scrollIntensity = 1,
       mouseEffect = true,
       mouseIntensity = 1,
+      invert = false,
       ...props
     },
     ref
@@ -187,6 +191,11 @@ export const Background = forwardRef<HTMLDivElement, Background>(
     const scrollOffsetRef = useRef<number>(0);
     const targetScrollOffsetRef = useRef<number>(0);
     const mousePositionRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+    const invertRef = useRef(invert);
+
+    useEffect(() => {
+      invertRef.current = invert;
+    }, [invert]);
 
     useEffect(() => {
       const canvas = canvasRef.current;
@@ -218,6 +227,7 @@ export const Background = forwardRef<HTMLDivElement, Background>(
           uScrollOffset: { value: 0 },
           uMouse: { value: new Vec2() },
           uMouseIntensity: { value: mouseIntensity },
+          uInvert: { value: invertRef.current ? 1 : 0 },
         },
       });
 
@@ -304,6 +314,7 @@ export const Background = forwardRef<HTMLDivElement, Background>(
           mousePositionRef.current.y
         );
         program.uniforms.uMouseIntensity.value = mouseIntensity;
+        program.uniforms.uInvert.value = invertRef.current ? 1 : 0;
         renderer.render({ scene: mesh });
         frame = requestAnimationFrame(loop);
       };

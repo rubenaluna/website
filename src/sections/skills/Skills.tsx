@@ -101,7 +101,7 @@ export const Skills = () => {
                         <img
                           src="/tech-icons/grpc.svg"
                           alt="gRPC"
-                          className="w-6 h-6"
+                          className="w-6 h-6 light:brightness-0 light:opacity-50"
                         />
                       }
                       name="gRPC"
@@ -178,7 +178,7 @@ export const Skills = () => {
                         <img
                           src="/tech-icons/gsap-white.svg"
                           alt="GSAP"
-                          className="w-6 h-6"
+                          className="w-6 h-6 light:brightness-0 light:opacity-50"
                         />
                       }
                       name="GSAP"
