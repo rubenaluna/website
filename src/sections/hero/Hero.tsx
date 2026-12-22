@@ -10,7 +10,7 @@ const NameWord: FC<{ initial: string; rest: string }> = ({ initial, rest }) => (
   <span className="name-word">
     {initial}
     <span className="name-typed" />
-    <span className="name-rest whitespace-pre-wrap">{rest}</span>
+    <span className="name-rest">{rest}</span>
   </span>
 );
 
@@ -19,7 +19,7 @@ export const Hero: FC = () => {
   return (
     <section
       id="hero"
-      className="hero w-screen h-screen flex flex-col items-center justify-center z-1"
+      className="hero h-screen flex flex-col items-center justify-center z-1"
       aria-label="Hero section - Introduction"
     >
       {/* Only the name takes up space, so it sits in the exact center of the
@@ -32,9 +32,11 @@ export const Hero: FC = () => {
           className="name text-center text-6xl lg:text-8xl font-medium"
           aria-label="Ruben Luna"
         >
-          <span aria-hidden="true">
-            <NameWord initial="R" rest="UBEN " />
-            <br className="lg:hidden" />
+          <span
+            aria-hidden="true"
+            className="name-words flex flex-col lg:flex-row items-center justify-center lg:gap-x-[0.25em]"
+          >
+            <NameWord initial="R" rest="UBEN" />
             <NameWord initial="L" rest="UNA" />
           </span>
         </h1>

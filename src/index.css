@@ -115,10 +115,6 @@ html {
   }
 }
 
-.name .Typewriter__wrapper {
-  white-space: pre-wrap;
-}
-
 /* The cursor takes no width, so it adds no gap and the name does not shift
    when it goes away. It overlaps the letter that follows it. */
 .name .Typewriter__cursor {
