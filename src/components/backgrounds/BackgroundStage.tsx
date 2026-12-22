@@ -1,0 +1,131 @@
+import { Background } from "@/components/layout";
+import { useTheme } from "@/lib/theme";
+import { type FC, useState } from "react";
+import { BackgroundPicker } from "./BackgroundPicker";
+import { FlickeringGrid } from "./FlickeringGrid";
+import { STYLES, TONES, type StyleId, type ToneId } from "./options";
+import Silk from "./Silk";
+import SoftAurora from "./SoftAurora";
+import Threads from "./Threads";
+
+// Temporary: the picker is for comparing backgrounds. It shows in `npm run dev`
+// and in builds made with VITE_BACKGROUND_PICKER=1. Other builds keep "veil".
+const PICKER =
+  import.meta.env.DEV || import.meta.env.VITE_BACKGROUND_PICKER === "1";
+
+const saved = <T extends string>(
+  key: string,
+  options: readonly { id: T }[],
+): T => {
+  let value: string | null = null;
+  try {
+    value = PICKER ? localStorage.getItem(key) : null;
+  } catch {
+    // Storage is blocked; start on the first option.
+  }
+  return options.find((o) => o.id === value)?.id ?? options[0].id;
+};
+
+const save = (key: string, value: string) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+};
+
+export const BackgroundStage: FC = () => {
+  const theme = useTheme();
+  const light = theme === "light";
+  const [style, setStyle] = useState<StyleId>(() =>
+    saved("background-style", STYLES),
+  );
+  const [tone, setTone] = useState<ToneId>(() =>
+    saved("background-tone", TONES),
+  );
+  const colors = TONES.find((t) => t.id === tone)![theme];
+
+  return (
+    <>
+      {/* The intro fades in `.background`, so this wrapper stays put while the
+          style inside it changes. */}
+      <div className="background fixed inset-0">
+        {style === "veil" && (
+          <Background
+            scanlineIntensity={1.0}
+            scanlineFrequency={0.5}
+            noiseIntensity={0.1}
+            warpAmount={0.5}
+            speed={1}
+            resolutionScale={1}
+            invert={light}
+          />
+        )}
+        {style === "silk" && (
+          <Silk
+            className={light ? "opacity-70" : ""}
+            depth={light ? 0 : 0.5}
+            color={colors.silk}
+            lightMode={light}
+            speed={2}
+            noiseIntensity={0.6}
+            sheen={light ? 0 : 0.15}
+            glow={0}
+            clickRipple={false}
+            intro={false}
+            interactionStrength={0.4}
+          />
+        )}
+        {style === "threads" && (
+          <Threads
+            className="w-full h-full"
+            color={colors.accent}
+            lineCount={60}
+            speed={0.35}
+            amplitude={1.2}
+            brightness={light ? 1 : 0.9}
+            opacity={0.7}
+          />
+        )}
+        {style === "aurora" && (
+          <SoftAurora
+            color1={colors.accent}
+            color2={colors.silk}
+            spectrum={0}
+            // Low on the screen, so the band does not run through the name
+            bandHeight={0.15}
+            lightMode={light}
+            speed={0.3}
+            brightness={0.8}
+            clickPulse={false}
+            intro={false}
+          />
+        )}
+        {style === "grid" && (
+          <FlickeringGrid
+            color={colors.accent}
+            squareSize={3}
+            gridGap={9}
+            flickerChance={0.15}
+            maxOpacity={light ? 0.35 : 0.45}
+          />
+        )}
+      </div>
+
+      {PICKER && (
+        <BackgroundPicker
+          style={style}
+          tone={tone}
+          onStyle={(id) => {
+            setStyle(id);
+            save("background-style", id);
+          }}
+          onTone={(id) => {
+            setTone(id);
+            save("background-tone", id);
+          }}
+        />
+      )}
+    </>
+  );
+};

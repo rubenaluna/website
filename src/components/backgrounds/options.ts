@@ -1,0 +1,39 @@
+export const STYLES = [
+  { id: "veil", label: "Current" },
+  { id: "silk", label: "Silk" },
+  { id: "threads", label: "Threads" },
+  { id: "aurora", label: "Aurora" },
+  { id: "grid", label: "Grid" },
+] as const;
+
+// Muted accents, with a shade for each theme. `silk` covers the whole page, so
+// it needs a much deeper (dark) or paler (light) shade than lines and dots do.
+export const TONES = [
+  {
+    id: "navy",
+    label: "Navy",
+    dark: { accent: "#5b83c4", silk: "#1f3a63" },
+    light: { accent: "#2f4f87", silk: "#dbe3f1" },
+  },
+  {
+    id: "teal",
+    label: "Teal",
+    dark: { accent: "#3f9c96", silk: "#154744" },
+    light: { accent: "#1d6c68", silk: "#d8ecea" },
+  },
+  {
+    id: "burgundy",
+    label: "Burgundy",
+    dark: { accent: "#b05a6e", silk: "#4a1d2a" },
+    light: { accent: "#863a4e", silk: "#f1dfe3" },
+  },
+  {
+    id: "graphite",
+    label: "Graphite",
+    dark: { accent: "#9ca3af", silk: "#33373f" },
+    light: { accent: "#4b5563", silk: "#e6e7ea" },
+  },
+] as const;
+
+export type StyleId = (typeof STYLES)[number]["id"];
+export type ToneId = (typeof TONES)[number]["id"];
