@@ -1,8 +1,9 @@
 export const STYLES = [
+  // The first style and the first tone are the defaults
+  { id: "threads", label: "Threads" },
   { id: "veil", label: "Current" },
   { id: "prism", label: "Prism" },
   { id: "silk", label: "Silk" },
-  { id: "threads", label: "Threads" },
   { id: "aurora", label: "Aurora" },
   { id: "grid", label: "Grid" },
 ] as const;
@@ -10,6 +11,14 @@ export const STYLES = [
 // Muted accents, with a shade for each theme. `silk` covers the whole page, so
 // it needs a much deeper (dark) or paler (light) shade than lines and dots do.
 export const TONES = [
+  // The opposite theme to the text: plum behind ocean text in dark mode, and
+  // ocean behind plum text in light mode
+  {
+    id: "cross",
+    label: "Cross",
+    dark: { accent: "#8d7cf0", accent2: "#d9609f", silk: "#33245c" },
+    light: { accent: "#1c5d99", accent2: "#0f6b62", silk: "#d9e8f2" },
+  },
   {
     id: "navy",
     label: "Navy",
@@ -45,12 +54,12 @@ export const TONES = [
 
 // Accent themes for light mode; the colors are in index.css
 export const LIGHT_ACCENTS = [
+  { id: "plum", label: "Plum", swatch: ["#4a3f9f", "#96306a"] },
   { id: "ocean", label: "Ocean", swatch: ["#1c5d99", "#0f6b62"] },
   { id: "cobalt", label: "Cobalt", swatch: ["#1d4ed8", "#0f766e"] },
   { id: "navy", label: "Navy", swatch: ["#1e3a5f", "#a4511f"] },
   { id: "teal", label: "Teal", swatch: ["#0f6b6b", "#b0432f"] },
   { id: "forest", label: "Forest", swatch: ["#2c5e41", "#875610"] },
-  { id: "plum", label: "Plum", swatch: ["#4a3f9f", "#96306a"] },
 ] as const;
 
 export type StyleId = (typeof STYLES)[number]["id"];

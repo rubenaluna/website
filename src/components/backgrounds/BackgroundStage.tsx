@@ -10,7 +10,8 @@ import SoftAurora from "./SoftAurora";
 import Threads from "./Threads";
 
 // Temporary: the picker is for comparing backgrounds. It shows in `npm run dev`
-// and in builds made with VITE_BACKGROUND_PICKER=1. Other builds keep "veil".
+// and in builds made with VITE_BACKGROUND_PICKER=1. Other builds use the
+// defaults.
 const PICKER =
   import.meta.env.DEV || import.meta.env.VITE_BACKGROUND_PICKER === "1";
 
@@ -62,7 +63,7 @@ export const BackgroundStage: FC = () => {
     saved("background-style", STYLES),
   );
   const [tone, setTone] = useState<ToneId>(() =>
-    saved("background-tone", TONES),
+    saved("line-color", TONES),
   );
   // "Original" exists only for Prism; other styles fall back to the first tone
   const shownTone = tone === "spectrum" && style !== "prism" ? "navy" : tone;
@@ -124,11 +125,12 @@ export const BackgroundStage: FC = () => {
           <Threads
             className="w-full h-full"
             color={colors.accent}
+            accentColor={"accent2" in colors ? colors.accent2 : undefined}
             lineCount={60}
             speed={0.35}
             amplitude={1.2}
             brightness={light ? 1 : 0.9}
-            opacity={0.7}
+            opacity={light ? 0.5 : 0.7}
           />
         )}
         {style === "aurora" && (
@@ -167,7 +169,7 @@ export const BackgroundStage: FC = () => {
           }}
           onTone={(id) => {
             setTone(id);
-            save("background-tone", id);
+            save("line-color", id);
           }}
         />
       )}

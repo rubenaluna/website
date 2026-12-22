@@ -15,11 +15,11 @@
   --brand: #8ec5ff;
   --brand-2: #7fd8ca;
 }
-/* Dark mode is always ocean. Light mode has its own options, picked while they
-   are being compared. */
+/* Ocean in dark mode and plum in light mode. The other light options are for
+   comparison. */
 :root[data-theme="light"] {
-  --brand: #1c5d99; /* ocean */
-  --brand-2: #0f6b62;
+  --brand: #4a3f9f; /* plum */
+  --brand-2: #96306a;
 }
 :root[data-theme="light"][data-accent="cobalt"] {
   --brand: #1d4ed8;
@@ -37,9 +37,9 @@
   --brand: #2c5e41;
   --brand-2: #875610;
 }
-:root[data-theme="light"][data-accent="plum"] {
-  --brand: #4a3f9f;
-  --brand-2: #96306a;
+:root[data-theme="light"][data-accent="ocean"] {
+  --brand: #1c5d99;
+  --brand-2: #0f6b62;
 }
 
 @custom-variant light (&:where([data-theme="light"] *));

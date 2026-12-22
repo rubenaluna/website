@@ -18,7 +18,7 @@ interface BackgroundPickerProps {
 
 const storedAccent = () => {
   try {
-    const value = localStorage.getItem("light-accent");
+    const value = localStorage.getItem("light-theme");
     return LIGHT_ACCENTS.find((a) => a.id === value)?.id ?? LIGHT_ACCENTS[0].id;
   } catch {
     return LIGHT_ACCENTS[0].id;
@@ -46,7 +46,7 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
     try {
-      localStorage.setItem("light-accent", accent);
+      localStorage.setItem("light-theme", accent);
     } catch {
       // Not remembered for the next visit.
     }
