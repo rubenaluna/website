@@ -12,34 +12,12 @@
 }
 
 :root {
-  --brand: #8ec5ff;
+  --brand: #8ec5ff; /* ocean */
   --brand-2: #7fd8ca;
 }
-/* Ocean in dark mode and plum in light mode. The other light options are for
-   comparison. */
 :root[data-theme="light"] {
   --brand: #4a3f9f; /* plum */
   --brand-2: #96306a;
-}
-:root[data-theme="light"][data-accent="cobalt"] {
-  --brand: #1d4ed8;
-  --brand-2: #0f766e;
-}
-:root[data-theme="light"][data-accent="navy"] {
-  --brand: #1e3a5f;
-  --brand-2: #a4511f;
-}
-:root[data-theme="light"][data-accent="teal"] {
-  --brand: #0f6b6b;
-  --brand-2: #b0432f;
-}
-:root[data-theme="light"][data-accent="forest"] {
-  --brand: #2c5e41;
-  --brand-2: #875610;
-}
-:root[data-theme="light"][data-accent="ocean"] {
-  --brand: #1c5d99;
-  --brand-2: #0f6b62;
 }
 
 @custom-variant light (&:where([data-theme="light"] *));

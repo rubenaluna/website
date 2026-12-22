@@ -115,7 +115,7 @@ npm run preview
 ### Layout Components
 
 - **Navigation** - Smooth scroll navigation
-- **Background** - Animated shader background
+- **Background** - Animated thread lines, colored for light and dark mode
 - **Layout** - Main layout wrapper
 
 ## 🌐 Deployment
