@@ -162,3 +162,13 @@ Built with ❤️ using React, TypeScript, and Tailwind CSS
 ## 💬 Ask Me Anything
 
 The floating, collapsible chat panel (`src/components/chat/ChatPanel.tsx`) talks to the [ama-service](https://github.com/rubenaluna/ama-service) GraphQL API (`https://ama.rubenluna.com`), streaming answers over a websocket subscription and falling back to a plain HTTP query. The client lives in `src/lib/ama.ts`. To point it at another instance (for example a local one), set `VITE_AMA_URL`; the service only accepts the origins in its `ALLOWED_ORIGINS`, so add `http://localhost:5173` there when developing locally.
+
+## 📊 Analytics
+
+`src/lib/analytics.ts` sends anonymous usage data to [PostHog](https://posthog.com): page views and time on site, clicks, time per section (`section_viewed`), chat questions and answers (`chat_question_asked`, `chat_answered`, `chat_failed`), browser errors and session replays. No cookies or local storage are used, so returning visitors are not recognized.
+
+It is off unless the build has `VITE_POSTHOG_KEY`. To turn it on:
+
+1. Create a PostHog project and copy its project API key (starts with `phc_`).
+2. In the project settings, enable session replay and, if you don't want IP addresses kept, discard client IP data.
+3. In this GitHub repository, add the Actions variable `POSTHOG_KEY` (and `POSTHOG_HOST=https://eu.i.posthog.com` for an EU project), then redeploy.
