@@ -1,6 +1,5 @@
 import { Background } from "@/components/layout";
 import { useTheme } from "@/lib/theme";
-import { cn } from "@/lib/utils";
 import { type FC, useEffect, useState } from "react";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { FlickeringGrid } from "./FlickeringGrid";
@@ -36,24 +35,28 @@ const save = (key: string, value: string) => {
   }
 };
 
-// True once the hero is mostly scrolled away and content covers the background
-const usePastHero = () => {
-  const [past, setPast] = useState(false);
+// 0 at the top of the page, rising to 1 by the time the hero is 40% scrolled
+const useHeroScroll = () => {
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setPast(window.scrollY > window.innerHeight / 2);
+    const onScroll = () =>
+      setProgress(Math.min(1, window.scrollY / (window.innerHeight * 0.4)));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return past;
+  return progress;
 };
 
 export const BackgroundStage: FC = () => {
   const theme = useTheme();
   const light = theme === "light";
-  const pastHero = usePastHero();
+  const scrolled = useHeroScroll();
+  // Prism's bright band washes out a dark page, so it fades down as the hero
+  // scrolls away
+  const prismDim = light ? 1 : 1 - 0.8 * scrolled;
   const [style, setStyle] = useState<StyleId>(() =>
     saved("background-style", STYLES),
   );
@@ -67,8 +70,9 @@ export const BackgroundStage: FC = () => {
   return (
     <>
       {/* The intro fades in `.background`, so this wrapper stays put while the
-          style inside it changes. */}
-      <div className="background fixed inset-0">
+          style inside it changes. It is filled with the page color because most
+          styles are see-through, and would show whatever is behind the page. */}
+      <div className="background fixed inset-0 bg-black">
         {style === "veil" && (
           <Background
             scanlineIntensity={1.0}
@@ -82,14 +86,7 @@ export const BackgroundStage: FC = () => {
         )}
         {/* "Original" is the component's own defaults, untouched */}
         {style === "prism" && tone === "spectrum" && (
-          // Its white band washes out a dark page behind content, so dim it
-          <Prism
-            lightMode={light}
-            className={cn(
-              "transition-opacity duration-700",
-              !light && pastHero && "opacity-20",
-            )}
-          />
+          <Prism lightMode={light} style={{ opacity: prismDim }} />
         )}
         {style === "prism" && tone !== "spectrum" && (
           <Prism
@@ -99,7 +96,7 @@ export const BackgroundStage: FC = () => {
             glow={0.8}
             noise={0.04}
             intro={false}
-            className="opacity-60"
+            style={{ opacity: 0.6 * prismDim }}
           />
         )}
         {style === "silk" && (
