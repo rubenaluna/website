@@ -3,6 +3,7 @@ import { useTheme } from "@/lib/theme";
 import { type FC, useState } from "react";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { FlickeringGrid } from "./FlickeringGrid";
+import Prism from "./Prism";
 import { STYLES, TONES, type StyleId, type ToneId } from "./options";
 import Silk from "./Silk";
 import SoftAurora from "./SoftAurora";
@@ -43,7 +44,9 @@ export const BackgroundStage: FC = () => {
   const [tone, setTone] = useState<ToneId>(() =>
     saved("background-tone", TONES),
   );
-  const colors = TONES.find((t) => t.id === tone)![theme];
+  // "Original" exists only for Prism; other styles fall back to the first tone
+  const shownTone = tone === "spectrum" && style !== "prism" ? "navy" : tone;
+  const colors = TONES.find((t) => t.id === shownTone)![theme];
 
   return (
     <>
@@ -59,6 +62,20 @@ export const BackgroundStage: FC = () => {
             speed={1}
             resolutionScale={1}
             invert={light}
+          />
+        )}
+        {style === "prism" && (
+          <Prism
+            colors={
+              tone === "spectrum" ? undefined : [colors.accent, colors.silk]
+            }
+            lightMode={light}
+            animationType="rotate"
+            timeScale={0.2}
+            glow={0.8}
+            noise={0.04}
+            intro={false}
+            className="opacity-60"
           />
         )}
         {style === "silk" && (
@@ -115,7 +132,7 @@ export const BackgroundStage: FC = () => {
       {PICKER && (
         <BackgroundPicker
           style={style}
-          tone={tone}
+          tone={shownTone}
           onStyle={(id) => {
             setStyle(id);
             save("background-style", id);

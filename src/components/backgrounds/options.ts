@@ -1,5 +1,6 @@
 export const STYLES = [
   { id: "veil", label: "Current" },
+  { id: "prism", label: "Prism" },
   { id: "silk", label: "Silk" },
   { id: "threads", label: "Threads" },
   { id: "aurora", label: "Aurora" },
@@ -32,6 +33,13 @@ export const TONES = [
     label: "Graphite",
     dark: { accent: "#9ca3af", silk: "#33373f" },
     light: { accent: "#4b5563", silk: "#e6e7ea" },
+  },
+  // Prism only: its own spectrum, not tinted
+  {
+    id: "spectrum",
+    label: "Original",
+    dark: { accent: "#a78bfa", silk: "#33373f" },
+    light: { accent: "#6d28d9", silk: "#e6e7ea" },
   },
 ] as const;
 

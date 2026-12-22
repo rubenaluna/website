@@ -63,7 +63,9 @@ export const BackgroundPicker: FC<BackgroundPickerProps> = ({
               role="group"
               aria-label="Color"
             >
-              {TONES.map((t) => (
+              {TONES.filter(
+                (t) => t.id !== "spectrum" || style === "prism",
+              ).map((t) => (
                 <button
                   key={t.id}
                   type="button"
