@@ -32,12 +32,20 @@ export const useExperienceTimeline = () => {
       }),
     });
 
-    // Swap the header logo from Worlds to Pienso once the Pienso role
+    // Swap the header logo and dates from Worlds to Pienso once the Pienso role
     // scrolls up under the pinned header (and back again when scrolling up).
     const logoSwap = gsap
       .timeline({ paused: true })
-      .to(".company-logo-worlds", { opacity: 0, duration: 0.4 }, 0)
-      .to(".company-logo-pienso", { opacity: 1, duration: 0.4 }, 0);
+      .to(
+        ".company-logo-worlds, .company-dates-worlds",
+        { opacity: 0, duration: 0.4 },
+        0,
+      )
+      .to(
+        ".company-logo-pienso, .company-dates-pienso",
+        { opacity: 1, duration: 0.4 },
+        0,
+      );
 
     ScrollTrigger.create({
       trigger: ".experience-pienso",

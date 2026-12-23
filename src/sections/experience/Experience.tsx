@@ -35,7 +35,15 @@ export const Experience: FC = () => {
                 />
               </div>
 
-              <Pill>2019 — Present</Pill>
+              {/* Dates swap along with the logos */}
+              <div className="grid justify-items-center lg:justify-items-end">
+                <div className="company-dates-worlds col-start-1 row-start-1">
+                  <Pill>2019 — 2025</Pill>
+                </div>
+                <div className="company-dates-pienso col-start-1 row-start-1 opacity-0">
+                  <Pill>2026 — Present</Pill>
+                </div>
+              </div>
             </div>
           </GlassCard>
         </div>
