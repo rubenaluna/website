@@ -22,9 +22,11 @@ const NameWord: FC<{ initial: string; rest: string; className: string }> = ({
 export const Hero: FC = () => {
   useHeroTimeline();
   return (
+    // svh, not h-screen: on phones 100vh ignores the browser's address bar, which
+    // would put the name below the center of the visible screen.
     <section
       id="hero"
-      className="hero h-screen flex flex-col items-center justify-center z-1"
+      className="hero h-svh flex flex-col items-center justify-center z-1"
       aria-label="Hero section - Introduction"
     >
       {/* Only the name takes up space, so it sits in the exact center of the

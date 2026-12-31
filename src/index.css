@@ -133,10 +133,12 @@ html {
 }
 
 /* The cursor takes no width, so it adds no gap and the name does not shift
-   when it goes away. It overlaps the letter that follows it. */
+   when it comes and goes. typewriter-effect gives it a 1px margin, which would
+   move the name by half a pixel each time. */
 .name .Typewriter__cursor {
   display: inline-block;
   width: 0;
+  margin: 0;
 }
 
 /* Focus styles */
