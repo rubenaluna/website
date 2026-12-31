@@ -131,7 +131,9 @@ export const useHeroTimeline = () => {
       scale: 0.9,
       scrollTrigger: {
         trigger: ".about",
-        start: "top bottom",
+        // Not "top bottom": on iOS that measures 100vh, which is taller than the
+        // hero's 100svh, so the page would load already partly blurred.
+        start: 0,
         end: "top top",
         pin: ".hero",
         pinSpacing: false,
