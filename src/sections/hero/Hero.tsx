@@ -1,13 +1,18 @@
 import { Button } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/Divider";
+import { cn } from "@/lib/utils";
 import { FileText } from "lucide-react";
 import { type FC } from "react";
 import { useHeroTimeline } from "./use-hero-timeline";
 
 // One word of the name. The intro hides the rest of the word, leaving the
 // initial, and types the missing letters after it.
-const NameWord: FC<{ initial: string; rest: string }> = ({ initial, rest }) => (
-  <span className="name-word">
+const NameWord: FC<{ initial: string; rest: string; className: string }> = ({
+  initial,
+  rest,
+  className,
+}) => (
+  <span className={cn("name-word relative", className)}>
     {initial}
     <span className="name-typed" />
     <span className="name-rest">{rest}</span>
@@ -17,9 +22,11 @@ const NameWord: FC<{ initial: string; rest: string }> = ({ initial, rest }) => (
 export const Hero: FC = () => {
   useHeroTimeline();
   return (
+    // svh, not h-screen: on phones 100vh ignores the browser's address bar, which
+    // would put the name below the center of the visible screen.
     <section
       id="hero"
-      className="hero h-screen flex flex-col items-center justify-center z-1"
+      className="hero h-svh flex flex-col items-center justify-center z-1"
       aria-label="Hero section - Introduction"
     >
       {/* Only the name takes up space, so it sits in the exact center of the
@@ -36,8 +43,15 @@ export const Hero: FC = () => {
             aria-hidden="true"
             className="name-words flex flex-col lg:flex-row items-center justify-center lg:gap-x-[0.25em]"
           >
-            <NameWord initial="R" rest="UBEN" />
-            <NameWord initial="L" rest="UNA" />
+            {/* The letter spacing and the blank edges of the letters leave the
+                visible name right of center, so it is nudged back left. The
+                words are stacked on small screens, so each has its own nudge. */}
+            <NameWord
+              initial="R"
+              rest="UBEN"
+              className="right-[0.025em] lg:right-[0.05em]"
+            />
+            <NameWord initial="L" rest="UNA" className="right-[0.05em]" />
           </span>
         </h1>
         <div className="absolute top-full left-1/2 -translate-x-1/2 w-screen flex flex-col items-center">

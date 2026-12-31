@@ -6,9 +6,9 @@ import Typewriter from "typewriter-effect/dist/core";
 // same time, so change this if the typing speed or the name changes.
 const TYPING_SECONDS = 1.9;
 
-// Shows "RL", calls onStart as the cursor appears, types the rest of each word
-// after its initial, then swaps in the plain text and calls onDone. Returns a
-// function that cancels the typing.
+// Shows "RL", opens the space to "R L", calls onStart as the cursor appears,
+// types the rest of each word after its initial, then swaps in the plain text
+// and calls onDone. Returns a function that cancels the typing.
 const typeName = (onStart: () => void, onDone: () => void) => {
   const words = gsap.utils.toArray<HTMLElement>(".name-word");
   const writers: Typewriter[] = [];
@@ -19,11 +19,21 @@ const typeName = (onStart: () => void, onDone: () => void) => {
     rest: word.querySelector<HTMLElement>(".name-rest")!,
   });
 
-  // The words touch at first, so the initials read as "RL"
-  const openGap = () => gsap.set(".name-words", { clearProps: "columnGap" });
+  // The words touch at first, so the initials read as "RL". The space opens
+  // before the cursor appears, so the cursor never overlaps the L.
+  const openGap = gsap.from(".name-words", {
+    columnGap: 0,
+    duration: 0.4,
+    ease: Power1.easeInOut,
+    clearProps: "columnGap",
+    paused: true,
+    onComplete: () => {
+      onStart();
+      typeWord(0);
+    },
+  });
 
   const clear = () => {
-    openGap();
     writers.forEach((writer) => writer.stop());
     words.forEach((word) => {
       const { typed, rest } = parts(word);
@@ -48,7 +58,6 @@ const typeName = (onStart: () => void, onDone: () => void) => {
         } else {
           writer.stop();
           typed.querySelector(".Typewriter__cursor")?.remove();
-          openGap();
           typeWord(index + 1);
         }
       })
@@ -56,23 +65,20 @@ const typeName = (onStart: () => void, onDone: () => void) => {
   };
 
   words.forEach((word) => parts(word).rest.classList.add("hidden"));
-  gsap.set(".name-words", { columnGap: 0 });
   gsap.from(".name", { opacity: 0, duration: 0.5 });
   // Wait for the web font, so the letters do not change shape mid-word.
-  // The first writer, and so the cursor, is only created after "RL" has faded
-  // in and had a moment on its own.
+  // The space only opens after "RL" has faded in and had a moment on its own.
   let start: gsap.core.Tween | undefined;
   document.fonts.ready.then(() => {
     if (cancelled) return;
-    start = gsap.delayedCall(1.5, () => {
-      onStart();
-      typeWord(0);
-    });
+    start = gsap.delayedCall(1.2, () => openGap.play());
   });
 
   return () => {
     cancelled = true;
     start?.kill();
+    openGap.kill();
+    gsap.set(".name-words", { clearProps: "columnGap" });
     clear();
   };
 };
